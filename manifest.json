@@ -1,0 +1,862 @@
+{
+  "source": "https://snutils.com/docs",
+  "page_count": 95,
+  "error_count": 0,
+  "pages": [
+    {
+      "url": "https://snutils.com/docs/billing/billing",
+      "title": "Billing & Payments",
+      "description": "Subscription plans, pricing, payment methods, and managing your SN Utils subscription.",
+      "section": "billing",
+      "last_updated": "August 1, 2026",
+      "file": "pages/billing/billing.md",
+      "chars": 1780
+    },
+    {
+      "url": "https://snutils.com/docs/billing/multi-seat-quotes",
+      "title": "Multi-Seat Purchasing & Quotes",
+      "description": "Procurement-friendly multi-seat purchasing with PDF quotes, bulk discounts, and net-30 invoicing — no credit card up front.",
+      "section": "billing",
+      "last_updated": "November 17, 2026",
+      "file": "pages/billing/multi-seat-quotes.md",
+      "chars": 12657
+    },
+    {
+      "url": "https://snutils.com/docs/billing/pro-subscription",
+      "title": "Pro Subscription",
+      "description": "Learn about the SN Utils Pro subscription, pricing, and how to manage your plan.",
+      "section": "billing",
+      "last_updated": "October 29, 2026",
+      "file": "pages/billing/pro-subscription.md",
+      "chars": 5918
+    },
+    {
+      "url": "https://snutils.com/docs/features/ai-assistant",
+      "title": "AI Assistant",
+      "description": "Use the AI Command Builder to create and refine slash commands and code snippets with context-aware suggestions.",
+      "section": "features",
+      "last_updated": "December 3, 2026",
+      "file": "pages/features/ai-assistant.md",
+      "chars": 8612
+    },
+    {
+      "url": "https://snutils.com/docs/features/ai-builder",
+      "title": "AI Builder",
+      "description": "Beta: describe an outcome, review linked commands, automations and switches, and apply the setup from one chat.",
+      "section": "features",
+      "last_updated": "December 3, 2026",
+      "file": "pages/features/ai-builder.md",
+      "chars": 7174
+    },
+    {
+      "url": "https://snutils.com/docs/features/ai-data-handling",
+      "title": "AI Integration & Data Handling",
+      "description": "Integration design and exact data payloads for SN Utils AI features — written for security reviews and vendor onboarding.",
+      "section": "features",
+      "last_updated": "December 3, 2026",
+      "file": "pages/features/ai-data-handling.md",
+      "chars": 16525
+    },
+    {
+      "url": "https://snutils.com/docs/features/backup-sync",
+      "title": "Backup & Sync",
+      "description": "Back up SN Utils settings and sync cloud resources across devices. Understand why snippets, commands, and switches are marked Not Included in a settings backup.",
+      "section": "features",
+      "last_updated": "November 17, 2026",
+      "file": "pages/features/backup-sync.md",
+      "chars": 5505
+    },
+    {
+      "url": "https://snutils.com/docs/features/bulk-invite",
+      "title": "Bulk Invite",
+      "description": "Invite multiple team members at once by pasting a list of email addresses.",
+      "section": "features",
+      "last_updated": "November 17, 2026",
+      "file": "pages/features/bulk-invite.md",
+      "chars": 4149
+    },
+    {
+      "url": "https://snutils.com/docs/features/extension-connection",
+      "title": "Extension Connection",
+      "description": "Connect SN Utils to your account and resolve Free or Trial status after activation, a different account, or a missing Pro purchase.",
+      "section": "features",
+      "last_updated": "November 11, 2026",
+      "file": "pages/features/extension-connection.md",
+      "chars": 5196
+    },
+    {
+      "url": "https://snutils.com/docs/features/features",
+      "title": "Cloud & Team Features",
+      "description": "Manage your SN Utils account, cloud sync, team workspaces, and shared resources.",
+      "section": "features",
+      "last_updated": "November 17, 2026",
+      "file": "pages/features/features.md",
+      "chars": 2169
+    },
+    {
+      "url": "https://snutils.com/docs/features/instance-sync",
+      "title": "Instance Configuration Sync",
+      "description": "Keep environment tags, favicon badges, themes, and Header Picker settings identical across every browser profile, and inherit instance configuration shared by your team.",
+      "section": "features",
+      "last_updated": "November 17, 2026",
+      "file": "pages/features/instance-sync.md",
+      "chars": 4916
+    },
+    {
+      "url": "https://snutils.com/docs/features/license-keys",
+      "title": "License Keys",
+      "description": "Distribute SN Utils Pro access to your team using license keys, email invitations, or bulk onboarding.",
+      "section": "features",
+      "last_updated": "November 17, 2026",
+      "file": "pages/features/license-keys.md",
+      "chars": 7190
+    },
+    {
+      "url": "https://snutils.com/docs/features/sharing",
+      "title": "Sharing Resources",
+      "description": "Share slash commands, snippets, and switches with your team members.",
+      "section": "features",
+      "last_updated": "November 17, 2026",
+      "file": "pages/features/sharing.md",
+      "chars": 6606
+    },
+    {
+      "url": "https://snutils.com/docs/features/slash-commands",
+      "title": "Slash Commands",
+      "description": "Navigate ServiceNow faster with customizable slash commands. Install marketplace packs or create your own personal commands.",
+      "section": "features",
+      "last_updated": "November 17, 2026",
+      "file": "pages/features/slash-commands.md",
+      "chars": 7662
+    },
+    {
+      "url": "https://snutils.com/docs/features/team-management",
+      "title": "Team Management",
+      "description": "Manage your team's SN Utils subscription, licenses, and member access.",
+      "section": "features",
+      "last_updated": "November 17, 2026",
+      "file": "pages/features/team-management.md",
+      "chars": 6596
+    },
+    {
+      "url": "https://snutils.com/docs/features/usage-data",
+      "title": "Usage Data",
+      "description": "Understand exactly how the Usage Data setting works, including the three modes, local storage behavior, and opt-out choices.",
+      "section": "features",
+      "last_updated": "October 5, 2026",
+      "file": "pages/features/usage-data.md",
+      "chars": 3728
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/community-vs-pro",
+      "title": "Free vs Pro",
+      "description": "Compare the SN Utils Free and Pro plans to find the right fit for your workflow.",
+      "section": "getting-started",
+      "last_updated": "November 23, 2026",
+      "file": "pages/getting-started/community-vs-pro.md",
+      "chars": 11830
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/getting-started",
+      "title": "Getting Started",
+      "description": "Install SN Utils, connect your account, and start enhancing your ServiceNow workflow in minutes.",
+      "section": "getting-started",
+      "last_updated": "August 5, 2026",
+      "file": "pages/getting-started/getting-started.md",
+      "chars": 3482
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/gift-keys",
+      "title": "Gift SN Utils Pro",
+      "description": "Buy a prepaid one-year SN Utils Pro gift key, personalize the gift card, and help the recipient activate it.",
+      "section": "getting-started",
+      "last_updated": "November 17, 2026",
+      "file": "pages/getting-started/gift-keys.md",
+      "chars": 2740
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/onboarding",
+      "title": "Pro Onboarding Flow",
+      "description": "How the SN Utils Pro onboarding flow guides you through payment and extension activation.",
+      "section": "getting-started",
+      "last_updated": "August 1, 2026",
+      "file": "pages/getting-started/onboarding.md",
+      "chars": 2040
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/organization-approval",
+      "title": "Getting SN Utils Approved in Your Organization",
+      "description": "A practical guide for internal browser-extension approval, security review, managed deployment, and purchasing SN Utils Pro.",
+      "section": "getting-started",
+      "last_updated": "November 17, 2026",
+      "file": "pages/getting-started/organization-approval.md",
+      "chars": 12021
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/preview-features",
+      "title": "Preview Features",
+      "description": "What the PREVIEW → PRO and BETA → PRO badges mean: features that are free on every plan for now and become part of Pro later, and why SN Utils works this way.",
+      "section": "getting-started",
+      "last_updated": "November 23, 2026",
+      "file": "pages/getting-started/preview-features.md",
+      "chars": 3922
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/pro-trial",
+      "title": "Free Pro Trial",
+      "description": "Try SN Utils Pro features free for 14 days. No account or credit card required. Learn what's included, what's excluded, and why.",
+      "section": "getting-started",
+      "last_updated": "November 2, 2026",
+      "file": "pages/getting-started/pro-trial.md",
+      "chars": 8862
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/quick-start",
+      "title": "Quick Start",
+      "description": "Get SN Utils up and running in 5 minutes.",
+      "section": "getting-started",
+      "last_updated": "August 1, 2026",
+      "file": "pages/getting-started/quick-start.md",
+      "chars": 2832
+    },
+    {
+      "url": "https://snutils.com/docs/getting-started/whats-new",
+      "title": "What's New in Version 10",
+      "description": "Version 10 introduces SN Utils Pro, the Manage page, Sidekick tools, AI Command Builder, cloud sync, and more.",
+      "section": "getting-started",
+      "last_updated": "August 1, 2026",
+      "file": "pages/getting-started/whats-new.md",
+      "chars": 6428
+    },
+    {
+      "url": "https://snutils.com/docs/guide/csdm/csdm-lens",
+      "title": "CSDM Overview, Snapshot & Lens",
+      "description": "Understand the CSDM landscape, inspect instance signals, and assess the current record.",
+      "section": "guide",
+      "last_updated": "November 23, 2026",
+      "file": "pages/guide/csdm/csdm-lens.md",
+      "chars": 2213
+    },
+    {
+      "url": "https://snutils.com/docs/guide/getting-started/basic-settings",
+      "title": "Settings & Manage Page",
+      "description": "Configure SN Utils through the Manage page, the central hub for settings, commands, snippets, and more.",
+      "section": "guide",
+      "last_updated": "October 16, 2026",
+      "file": "pages/guide/getting-started/basic-settings.md",
+      "chars": 5085
+    },
+    {
+      "url": "https://snutils.com/docs/guide/getting-started/context-menu",
+      "title": "Context Menu",
+      "description": "Quick actions available through the SN Utils right-click context menu for searches and common operations.",
+      "section": "guide",
+      "last_updated": "January 24, 2026",
+      "file": "pages/guide/getting-started/context-menu.md",
+      "chars": 1586
+    },
+    {
+      "url": "https://snutils.com/docs/guide/getting-started/getting-started",
+      "title": "Setup & Configuration",
+      "description": "Install the SN Utils browser extension and configure it for your workflow.",
+      "section": "guide",
+      "last_updated": "February 24, 2026",
+      "file": "pages/guide/getting-started/getting-started.md",
+      "chars": 1681
+    },
+    {
+      "url": "https://snutils.com/docs/guide/getting-started/installing",
+      "title": "Installing SN Utils",
+      "description": "How to install the SN Utils browser extension on Chrome, Firefox, Edge, Safari, and other browsers.",
+      "section": "guide",
+      "last_updated": "August 5, 2026",
+      "file": "pages/guide/getting-started/installing.md",
+      "chars": 3278
+    },
+    {
+      "url": "https://snutils.com/docs/guide/getting-started/popup-window",
+      "title": "Popup Window",
+      "description": "Overview of the SN Utils popup window tabs and features for quick access to common functions.",
+      "section": "guide",
+      "last_updated": "June 10, 2026",
+      "file": "pages/guide/getting-started/popup-window.md",
+      "chars": 3601
+    },
+    {
+      "url": "https://snutils.com/docs/guide/getting-started/settings-reference",
+      "title": "Settings Reference",
+      "description": "Find SN Utils settings by their current label, understand what they change, and turn off individual features when they overlap with another tool.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/getting-started/settings-reference.md",
+      "chars": 12448
+    },
+    {
+      "url": "https://snutils.com/docs/guide/getting-started/sn-utils-does-not-run",
+      "title": "SN Utils Does Not Run",
+      "description": "Fix the 'SN Utils does not run on the current page' message by switching to the OnPrem version.",
+      "section": "guide",
+      "last_updated": "June 22, 2026",
+      "file": "pages/guide/getting-started/sn-utils-does-not-run.md",
+      "chars": 3961
+    },
+    {
+      "url": "https://snutils.com/docs/guide/guide",
+      "title": "Extension Guide",
+      "description": "A comprehensive guide to every feature in the SN Utils browser extension — from navigation enhancements to advanced debugging tools.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/guide.md",
+      "chars": 5182
+    },
+    {
+      "url": "https://snutils.com/docs/guide/keyboard-shortcuts",
+      "title": "Keyboard Shortcuts",
+      "description": "Complete reference of all keyboard shortcuts available in SN Utils.",
+      "section": "guide",
+      "last_updated": "November 24, 2026",
+      "file": "pages/guide/keyboard-shortcuts.md",
+      "chars": 4819
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/attachment-preview",
+      "title": "Attachment Preview",
+      "description": "Browse, search, preview, and manage ServiceNow attachments without downloading each file.",
+      "section": "guide",
+      "last_updated": "November 13, 2026",
+      "file": "pages/guide/lists-forms-ui/attachment-preview.md",
+      "chars": 4394
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/copy-list-data",
+      "title": "Copy & Edit List Data",
+      "description": "Copy cells, columns, and complete long values from ServiceNow lists, or edit a selected set of cells.",
+      "section": "guide",
+      "last_updated": "November 2, 2026",
+      "file": "pages/guide/lists-forms-ui/copy-list-data.md",
+      "chars": 6725
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/favicon-instancetag",
+      "title": "Favicon Badge & InstanceTag",
+      "description": "Visual instance identification features to help you distinguish between multiple ServiceNow instances.",
+      "section": "guide",
+      "last_updated": "October 16, 2026",
+      "file": "pages/guide/lists-forms-ui/favicon-instancetag.md",
+      "chars": 5809
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/forms",
+      "title": "Form Enhancements",
+      "description": "ServiceNow form shortcuts and navigation, with guides to pasting files, attachment previews, record inspection, and script editing.",
+      "section": "guide",
+      "last_updated": "November 24, 2026",
+      "file": "pages/guide/lists-forms-ui/forms.md",
+      "chars": 3832
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/list-columns",
+      "title": "List Columns & Layouts",
+      "description": "Add common and dot-walked fields to ServiceNow lists and share column layouts with portable URLs.",
+      "section": "guide",
+      "last_updated": "November 2, 2026",
+      "file": "pages/guide/lists-forms-ui/list-columns.md",
+      "chars": 5879
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/list-filters",
+      "title": "List Filters & Encoded Queries",
+      "description": "Edit encoded queries, expand complex filters, and add missing filter operators in ServiceNow lists.",
+      "section": "guide",
+      "last_updated": "November 23, 2026",
+      "file": "pages/guide/lists-forms-ui/list-filters.md",
+      "chars": 4122
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/lists-forms-ui",
+      "title": "Lists, Forms & UI Enhancements",
+      "description": "SN Utils features for Lists, Forms, and other ServiceNow user interfaces including workspaces and portals.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/lists-forms-ui/lists-forms-ui.md",
+      "chars": 3799
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/lists",
+      "title": "List Enhancements",
+      "description": "SN Utils features for ServiceNow lists including encoded query editing, quick add fields, copy cells, technical names, and shareable list column URLs.",
+      "section": "guide",
+      "last_updated": "November 2, 2026",
+      "file": "pages/guide/lists-forms-ui/lists.md",
+      "chars": 3438
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/lux",
+      "title": "Lux Experience",
+      "description": "SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, the Lux Inspector (/lux), and Lux widgets in Code Search.",
+      "section": "guide",
+      "last_updated": "November 23, 2026",
+      "file": "pages/guide/lists-forms-ui/lux.md",
+      "chars": 6674
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/other-uis",
+      "title": "Other UI Enhancements",
+      "description": "SN Utils features for Next Experience, Workspaces, Background Scripts, Studio, and Service Portals.",
+      "section": "guide",
+      "last_updated": "November 9, 2026",
+      "file": "pages/guide/lists-forms-ui/other-uis.md",
+      "chars": 6165
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/paste-screenshots-files",
+      "title": "Paste Screenshots & Files",
+      "description": "Paste screenshots and files into ServiceNow records, control upload settings, and choose attachment encryption.",
+      "section": "guide",
+      "last_updated": "November 2, 2026",
+      "file": "pages/guide/lists-forms-ui/paste-screenshots-files.md",
+      "chars": 5358
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/quick-ring-middle-click",
+      "title": "Quick Ring & Middle-click",
+      "description": "Configurable mouse interactions for faster access: middle-click quick action and Quick Ring (hold, aim, release at the cursor).",
+      "section": "guide",
+      "last_updated": "August 1, 2026",
+      "file": "pages/guide/lists-forms-ui/quick-ring-middle-click.md",
+      "chars": 8889
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/record-atlas",
+      "title": "Record Atlas",
+      "description": "Record Atlas opens any ServiceNow record as a live ERD-style diagram: full table cards, fields grouped by the table that defines them, and a line from each reference field to the record it points at. An SN Utils Pro feature.",
+      "section": "guide",
+      "last_updated": "December 3, 2026",
+      "file": "pages/guide/lists-forms-ui/record-atlas.md",
+      "chars": 11504
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/record-inspection",
+      "title": "Record Inspection & Field Editing",
+      "description": "Inspect record metadata and values, find any table field by name or label, edit fields, use technical names, and navigate scope and table tools.",
+      "section": "guide",
+      "last_updated": "November 23, 2026",
+      "file": "pages/guide/lists-forms-ui/record-inspection.md",
+      "chars": 5456
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/rlquery-helper",
+      "title": "Related List Condition Helper",
+      "description": "Build RLQUERY filter conditions visually using the Related List Condition Helper, a Pro feature for constructing related list queries on ServiceNow lists and forms.",
+      "section": "guide",
+      "last_updated": "November 2, 2026",
+      "file": "pages/guide/lists-forms-ui/rlquery-helper.md",
+      "chars": 5181
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/script-editing",
+      "title": "Script Editing & Recovery",
+      "description": "Recover unsaved script changes, open the full-screen editor, and look up properties and messages.",
+      "section": "guide",
+      "last_updated": "December 3, 2026",
+      "file": "pages/guide/lists-forms-ui/script-editing.md",
+      "chars": 4072
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/tab-markers",
+      "title": "Tab Markers",
+      "description": "Tab Markers prefix recently used ServiceNow browser tabs with a 1️⃣ 2️⃣ 3️⃣ glyph so you can instantly see which tab you came from, and jump back with /back. An SN Utils Pro feature.",
+      "section": "guide",
+      "last_updated": "August 5, 2026",
+      "file": "pages/guide/lists-forms-ui/tab-markers.md",
+      "chars": 2584
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/technical-names",
+      "title": "Technical Names",
+      "description": "Inline field technical names with a per-field-type popover that surfaces dictionary actions, copy helpers, type-aware previews, and Pro-only intelligence on ServiceNow lists and forms.",
+      "section": "guide",
+      "last_updated": "November 23, 2026",
+      "file": "pages/guide/lists-forms-ui/technical-names.md",
+      "chars": 18488
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/themes",
+      "title": "Themes & Theme Studio",
+      "description": "Choose a palette for SN Utils, give an instance its own theme, and build custom palettes in Theme Studio.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/lists-forms-ui/themes.md",
+      "chars": 10519
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/update-set-manager",
+      "title": "Update Set Manager",
+      "description": "Browse, switch, create, complete and re-parent update sets across every application scope from one dialog without leaving the page, and move captured updates out of the wrong set. Browsing and switching are free, create/bulk/parent/complete/preview/rename/move and Recent activity are Pro.",
+      "section": "guide",
+      "last_updated": "December 3, 2026",
+      "file": "pages/guide/lists-forms-ui/update-set-manager.md",
+      "chars": 11857
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/version-tools",
+      "title": "Version Tools",
+      "description": "Review version history with /versions, compare scripts, sort changed fields first, and see the percentage changed per field.",
+      "section": "guide",
+      "last_updated": "November 12, 2026",
+      "file": "pages/guide/lists-forms-ui/version-tools.md",
+      "chars": 4083
+    },
+    {
+      "url": "https://snutils.com/docs/guide/scriptsync/ai-agent-support",
+      "title": "AI Agent Support",
+      "description": "Use AI coding assistants like Cursor, GitHub Copilot, and Windsurf with sn-scriptsync for automated ServiceNow development.",
+      "section": "guide",
+      "last_updated": "November 18, 2026",
+      "file": "pages/guide/scriptsync/ai-agent-support.md",
+      "chars": 34899
+    },
+    {
+      "url": "https://snutils.com/docs/guide/scriptsync/browser-debugger",
+      "title": "Browser Debugger Capture",
+      "description": "Set up the SN Utils Debug edition and ScriptSync browser debugger for approval-free screenshots, console errors, network traffic, and native dialogs.",
+      "section": "guide",
+      "last_updated": "September 23, 2026",
+      "file": "pages/guide/scriptsync/browser-debugger.md",
+      "chars": 6080
+    },
+    {
+      "url": "https://snutils.com/docs/guide/scriptsync/now-sdk-deploy",
+      "title": "Deploy NOW SDK Apps",
+      "description": "Build, install and pull ServiceNow SDK (Fluent) apps from VS Code or an AI agent with your browser session: no separate SDK login or OAuth setup for build, deploy and pull.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/scriptsync/now-sdk-deploy.md",
+      "chars": 10664
+    },
+    {
+      "url": "https://snutils.com/docs/guide/scriptsync/now-sdk-instance-changes",
+      "title": "Review Instance Changes in NOW SDK Apps",
+      "description": "How ScriptSync keeps a NOW SDK (Fluent) project and the instance in step: the change check before a deploy, accepting an instance change or keeping your source version, and pulling instance changes into your source.",
+      "section": "guide",
+      "last_updated": "September 28, 2026",
+      "file": "pages/guide/scriptsync/now-sdk-instance-changes.md",
+      "chars": 10764
+    },
+    {
+      "url": "https://snutils.com/docs/guide/scriptsync/scriptsync",
+      "title": "ScriptSync (VS Code)",
+      "description": "Edit ServiceNow scripts in VS Code with real-time sync, AI agent support, and a file-based API: no copy-pasting between browser and editor.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/scriptsync/scriptsync.md",
+      "chars": 3523
+    },
+    {
+      "url": "https://snutils.com/docs/guide/scriptsync/vscode-sync",
+      "title": "VS Code Sync",
+      "description": "Sync ServiceNow scripts with VS Code and troubleshoot Pending Saves, Upgrade Required, escaped widget HTML, Brave connections, and Safari User Not Authenticated errors.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/scriptsync/vscode-sync.md",
+      "chars": 11500
+    },
+    {
+      "url": "https://snutils.com/docs/guide/scriptsync/widgets",
+      "title": "Widget Development",
+      "description": "Develop Service Portal widgets with ScriptSync and troubleshoot template.html script tags becoming escaped or corrupted during sync.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/scriptsync/widgets.md",
+      "chars": 3123
+    },
+    {
+      "url": "https://snutils.com/docs/guide/sidekick/client-state",
+      "title": "Client State Viewer",
+      "description": "Inspect Next Experience client-side state in real-time using the Sidekick debugging tool.",
+      "section": "guide",
+      "last_updated": "April 29, 2026",
+      "file": "pages/guide/sidekick/client-state.md",
+      "chars": 4538
+    },
+    {
+      "url": "https://snutils.com/docs/guide/sidekick/form-analyzer",
+      "title": "Form Analyzer",
+      "description": "Analyze UI policies, client scripts, business rules, ACLs, data policies, and UI actions for the current form — plus monitor field changes in real-time.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/sidekick/form-analyzer.md",
+      "chars": 5497
+    },
+    {
+      "url": "https://snutils.com/docs/guide/sidekick/log-viewer",
+      "title": "Log Viewer",
+      "description": "Monitor ServiceNow system logs in real-time from a floating Sidekick window.",
+      "section": "guide",
+      "last_updated": "May 9, 2026",
+      "file": "pages/guide/sidekick/log-viewer.md",
+      "chars": 4728
+    },
+    {
+      "url": "https://snutils.com/docs/guide/sidekick/related-lists",
+      "title": "Related Lists",
+      "description": "Discover all related lists for the current record, see record counts, and find hidden relationships that aren't on the form.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/sidekick/related-lists.md",
+      "chars": 4657
+    },
+    {
+      "url": "https://snutils.com/docs/guide/sidekick/session-inspector",
+      "title": "Session Inspector",
+      "description": "View your current ServiceNow session details including user info, roles, groups, and update set.",
+      "section": "guide",
+      "last_updated": "April 17, 2026",
+      "file": "pages/guide/sidekick/session-inspector.md",
+      "chars": 2875
+    },
+    {
+      "url": "https://snutils.com/docs/guide/sidekick/sidekick-ai",
+      "title": "Sidekick AI",
+      "description": "An AI assistant built into Sidekick that understands your current ServiceNow page context and helps with scripting, debugging, and platform questions.",
+      "section": "guide",
+      "last_updated": "October 15, 2026",
+      "file": "pages/guide/sidekick/sidekick-ai.md",
+      "chars": 7328
+    },
+    {
+      "url": "https://snutils.com/docs/guide/sidekick/sidekick",
+      "title": "Sidekick",
+      "description": "A suite of debugging tools that float alongside your ServiceNow instance in a Picture-in-Picture window.",
+      "section": "guide",
+      "last_updated": "October 16, 2026",
+      "file": "pages/guide/sidekick/sidekick.md",
+      "chars": 5275
+    },
+    {
+      "url": "https://snutils.com/docs/guide/sidekick/url-doctor",
+      "title": "URL Doctor",
+      "description": "View, edit, add, and remove URL query parameters for your current ServiceNow page.",
+      "section": "guide",
+      "last_updated": "April 17, 2026",
+      "file": "pages/guide/sidekick/url-doctor.md",
+      "chars": 3293
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/cheatsheet",
+      "title": "Cheat Sheet",
+      "description": "SN Utils slash commands, keyboard shortcuts, dynamic time switches, and Free and Pro feature reference.",
+      "section": "guide",
+      "last_updated": "December 3, 2026",
+      "file": "pages/guide/slash-commands/cheatsheet.md",
+      "chars": 31773
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/code-search-configuration",
+      "title": "Code Search Configuration",
+      "description": "Control GraphQL Code Search scope, review tables and field overrides, and resolve parent records.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/slash-commands/code-search-configuration.md",
+      "chars": 9153
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/code-search",
+      "title": "Code Search",
+      "description": "Search ServiceNow scripts with Classic or GraphQL mode, filter results, and export matching code.",
+      "section": "guide",
+      "last_updated": "November 2, 2026",
+      "file": "pages/guide/slash-commands/code-search.md",
+      "chars": 9540
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/command-automations",
+      "title": "Command Automations",
+      "description": "Run slash commands, UX tweaks, or reminders automatically when a page matches your conditions — scoped to the right instance, table, and moment.",
+      "section": "guide",
+      "last_updated": "October 30, 2026",
+      "file": "pages/guide/slash-commands/command-automations.md",
+      "chars": 6337
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/custom-commands",
+      "title": "Custom Commands",
+      "description": "Create your own SN Utils slash commands with custom searches, URL templates, and context menu integration.",
+      "section": "guide",
+      "last_updated": "October 22, 2026",
+      "file": "pages/guide/slash-commands/custom-commands.md",
+      "chars": 12004
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/getting-started",
+      "title": "Slash Commands - Getting Started",
+      "description": "Learn how to open and use SN Utils slash commands for fast ServiceNow navigation and table searches.",
+      "section": "guide",
+      "last_updated": "October 16, 2026",
+      "file": "pages/guide/slash-commands/getting-started.md",
+      "chars": 6168
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/json-editing",
+      "title": "Legacy JSON Editing",
+      "description": "Edit grandfathered pre-v10 slash commands and switches as JSON from Manage > Advanced, with automatic local snapshots before every save.",
+      "section": "guide",
+      "last_updated": "August 1, 2026",
+      "file": "pages/guide/slash-commands/json-editing.md",
+      "chars": 9772
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/query-builder",
+      "title": "Query Builder",
+      "description": "Build ServiceNow list filters as readable pills from the slash palette: press Tab on a table command, pick fields and values, use ServiceNow shorthand like *text, combine with or and new criteria, add switches, and edit the current list in place.",
+      "section": "guide",
+      "last_updated": "November 23, 2026",
+      "file": "pages/guide/slash-commands/query-builder.md",
+      "chars": 6268
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/script-runner",
+      "title": "Script Runner",
+      "description": "Run a background script in any application, including store apps, from a page hosted by SN Utils. See output, values next to your code, changed records, logs and past runs side by side. Nothing to install on the instance.",
+      "section": "guide",
+      "last_updated": "November 9, 2026",
+      "file": "pages/guide/slash-commands/script-runner.md",
+      "chars": 13272
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/search-commands",
+      "title": "Search Commands",
+      "description": "Find ServiceNow records by sys_id or number, search navigation menus, and open specialized searches.",
+      "section": "guide",
+      "last_updated": "November 23, 2026",
+      "file": "pages/guide/slash-commands/search-commands.md",
+      "chars": 2927
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/shared-commands",
+      "title": "Shared Commands",
+      "description": "Install slash commands other people shared, publish your own to the public gallery or by unlisted link, and push updates to everyone who installed them.",
+      "section": "guide",
+      "last_updated": "November 12, 2026",
+      "file": "pages/guide/slash-commands/shared-commands.md",
+      "chars": 7032
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/shortcuts",
+      "title": "Keyboard Shortcuts",
+      "description": "Map custom keyboard shortcuts to slash commands for instant access to your most-used actions.",
+      "section": "guide",
+      "last_updated": "October 30, 2026",
+      "file": "pages/guide/slash-commands/shortcuts.md",
+      "chars": 6420
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/slash-commands",
+      "title": "Slash Commands",
+      "description": "Navigate ServiceNow faster with SN Utils slash commands - from simple navigation to powerful search and utility functions.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/slash-commands/slash-commands.md",
+      "chars": 2062
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/switches",
+      "title": "Slash Switches",
+      "description": "Learn how slash switches modify command behavior in SN Utils, including filters, URL params, ordering, and time-based queries.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/slash-commands/switches.md",
+      "chars": 6488
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/utility-commands",
+      "title": "Utility Commands",
+      "description": "SN Utils utility slash commands for switching scope, impersonating, elevating roles, and other common tasks.",
+      "section": "guide",
+      "last_updated": "November 19, 2026",
+      "file": "pages/guide/slash-commands/utility-commands.md",
+      "chars": 10280
+    },
+    {
+      "url": "https://snutils.com/docs/guide/slash-commands/variables-helper-methods",
+      "title": "Variables & Helper Methods",
+      "description": "Complete reference for slash command variables and helper methods available in custom URL and Script commands.",
+      "section": "guide",
+      "last_updated": "July 25, 2026",
+      "file": "pages/guide/slash-commands/variables-helper-methods.md",
+      "chars": 15106
+    },
+    {
+      "url": "https://snutils.com/docs/guide/snippets/creating-snippets",
+      "title": "Creating Snippets",
+      "description": "How to create, edit, organize, and manage your custom code snippets.",
+      "section": "guide",
+      "last_updated": "August 1, 2026",
+      "file": "pages/guide/snippets/creating-snippets.md",
+      "chars": 6621
+    },
+    {
+      "url": "https://snutils.com/docs/guide/snippets/snippet-variables",
+      "title": "Snippet Variables",
+      "description": "Use {{variables}} in snippets to insert live data from the current record or your user profile. Variables are resolved automatically when copying snippets.",
+      "section": "guide",
+      "last_updated": "November 17, 2026",
+      "file": "pages/guide/snippets/snippet-variables.md",
+      "chars": 6268
+    },
+    {
+      "url": "https://snutils.com/docs/guide/snippets/snippets",
+      "title": "Code Snippets",
+      "description": "Store, organize, and quickly insert reusable code snippets in any ServiceNow script field.",
+      "section": "guide",
+      "last_updated": "August 1, 2026",
+      "file": "pages/guide/snippets/snippets.md",
+      "chars": 4082
+    },
+    {
+      "url": "https://snutils.com/docs/guide/snippets/using-snippets",
+      "title": "Using Snippets",
+      "description": "How to search, preview, and insert code snippets into ServiceNow script fields.",
+      "section": "guide",
+      "last_updated": "November 2, 2026",
+      "file": "pages/guide/snippets/using-snippets.md",
+      "chars": 4816
+    },
+    {
+      "url": "https://snutils.com/docs",
+      "title": "Documentation",
+      "description": "Tutorials and guide to get started with the platform",
+      "section": "root",
+      "last_updated": "",
+      "file": "pages/index.md",
+      "chars": 7940
+    },
+    {
+      "url": "https://snutils.com/docs/troubleshooting/basic-auth-login-prompt",
+      "title": "Basic-Auth Login Prompt on Popup Open",
+      "description": "Known issue: the browser may show its built-in HTTP basic authentication login prompt when opening the SN Utils popup on some basic-auth instances. We're actively investigating — here's what we know so far and how you can help us pin it down.",
+      "section": "troubleshooting",
+      "last_updated": "May 9, 2026",
+      "file": "pages/troubleshooting/basic-auth-login-prompt.md",
+      "chars": 3963
+    },
+    {
+      "url": "https://snutils.com/docs/troubleshooting/before-reporting-a-bug",
+      "title": "Before Reporting a Bug",
+      "description": "Complete the basic troubleshooting checks, record the results, then open an SN Utils support ticket with a reproducible example.",
+      "section": "troubleshooting",
+      "last_updated": "November 17, 2026",
+      "file": "pages/troubleshooting/before-reporting-a-bug.md",
+      "chars": 11352
+    },
+    {
+      "url": "https://snutils.com/docs/troubleshooting/troubleshooting",
+      "title": "Troubleshooting",
+      "description": "Solutions for SN Utils errors: Extension context invalidated, Compare not working after an update, browser restart recovery, and missing Header Pickers (/hpt).",
+      "section": "troubleshooting",
+      "last_updated": "November 17, 2026",
+      "file": "pages/troubleshooting/troubleshooting.md",
+      "chars": 10793
+    }
+  ]
+}
