@@ -1,6 +1,6 @@
 # SN Utils Documentation (snutils.com/docs)
 
-Pages: 95. Source index: https://snutils.com/docs
+Pages: 96. Source index: https://snutils.com/docs
 
 ## Contents
 
@@ -55,6 +55,7 @@ Pages: 95. Source index: https://snutils.com/docs
 - [Record Inspection & Field Editing](pages/guide/lists-forms-ui/record-inspection.md) — guide
 - [Related List Condition Helper](pages/guide/lists-forms-ui/rlquery-helper.md) — guide
 - [Script Editing & Recovery](pages/guide/lists-forms-ui/script-editing.md) — guide
+- [SN Utils Header and Picker Pill](pages/guide/lists-forms-ui/sn-utils-header.md) — guide
 - [Tab Markers](pages/guide/lists-forms-ui/tab-markers.md) — guide
 - [Technical Names](pages/guide/lists-forms-ui/technical-names.md) — guide
 - [Themes & Theme Studio](pages/guide/lists-forms-ui/themes.md) — guide
@@ -4475,6 +4476,7 @@ This section covers enhancements for:
 - [Script Editing & Recovery](https://snutils.com/docs/guide/lists-forms-ui/script-editing) - Recover unsaved script changes, open the full-screen editor, and look up properties and messages.
 - [Version Tools](https://snutils.com/docs/guide/lists-forms-ui/version-tools) - Review version history, compare scripts, sort changed fields, and see the percentage changed per field.
 - [Other UIs](https://snutils.com/docs/guide/lists-forms-ui/other-uis) - Workspaces, Background Scripts, Studio, and more
+- [SN Utils Header](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header) - Your instance, scope, update set and Tools at the top of the page, or a compact pill
 - [Favicon & InstanceTag](https://snutils.com/docs/guide/lists-forms-ui/favicon-instancetag) - Visual instance identification
 - [Quick Ring & Middle-click](https://snutils.com/docs/guide/lists-forms-ui/quick-ring-middle-click) - Quick Ring and middle-click for commands at the cursor
 - [RLQUERY Helper](https://snutils.com/docs/guide/lists-forms-ui/rlquery-helper) - Build related list conditions visually (Pro)
@@ -4549,7 +4551,7 @@ Run `/tn` again to toggle off.
 
 # Lux Experience
 
-> SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, the Lux Inspector (/lux), and Lux widgets in Code Search.
+> SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, your scope and update set always in view, the Lux Inspector (/lux), and Lux widgets in Code Search.
 
 Lux is the experience ServiceNow introduced with the Brazil release. Its navigation, home page and a growing number of applications are built from Lit web components and served under `/aiux/`. Classic forms and lists still exist: they open inside the Lux shell.
 
@@ -4563,6 +4565,24 @@ Open the slash command popup anywhere in the Lux shell, as you do in the classic
 - **Classic pages open inside the shell.** Type a table name or a command that opens a classic page and it loads in place. From a Lux page such as Home, it opens inside the shell in the same tab.
 - **Cmd/Ctrl+Enter** still opens the result in a new tab.
 - **`/pop`** takes a classic page out of the Lux shell, and puts it back.
+
+## Scope and Update Set in the Lux Shell
+
+The Lux shell keeps the application scope and update set behind the globe button in the sidebar footer. SN Utils shows them in a small pill next to the sidebar, so you can see where your changes go without opening the picker.
+
+- **Click the scope** to switch application with `/sa`, or **click the update set** to switch with `/su`. On a domain-separated instance outside global, the domain appears too and opens `/sd`.
+- **The stacked icon or Alt+click on the update set** opens the [Update Set Manager](https://snutils.com/docs/guide/lists-forms-ui/update-set-manager).
+- **A Default update set is shown in red**, like the header pickers in Next Experience. You can turn this warning off in settings.
+- **It stays current.** A switch in the native picker or in another tab shows up in the pill without a reload.
+- **Tools** (Pro): the grid icon on the pill opens a short menu with the Update Set Manager (`/usm`), the Lux Inspector (`/lux`), Code Search (`/code`) and the Script Runner (`/bgx`).
+- **Move it** by dragging the grip that appears on its left edge when you hover the pill. The place is remembered per instance; double-click the grip to put the pill back beside the sidebar.
+- **Hide it on one instance** by hovering the pill and clicking the small ×, or with `/hpt`. Run `/hpt` again to bring it back.
+
+The pill follows the **Header Pickers** setting and appears only when the Lux shell shows its own scope picker, so users without access to the picker do not see it.
+
+### Show It as a Header at the Top
+
+With Pro, the pill can become a full-width header above the Lux shell, with your Instance Tag and a Tools menu on the right. Hover the pill and click the bar icon, choose **Header** in the SN Utils popup, or run `/htt`. The shell gets shorter, so nothing is hidden behind it. See [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header).
 
 ## Lux Inspector (/lux)
 
@@ -4673,6 +4693,11 @@ SN Utils can add pickers in the header (like in UI16) without taking extra scree
 - CTRL-Click / CMD-Click to activate matching slash command
 - Optional warning when default update set is active
 - **Hide on a single instance:** hover the pickers and click the small × that appears, or run `/hpt`, to silence the header pickers on *this* instance only — the global setting stays on for every other instance. Use `/hpt` again to turn them back on.
+- **In the Lux shell**, the scope and update set appear in a pill next to the sidebar. See [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header).
+
+### The SN Utils Header
+
+Your instance and a **Tools** menu at the right of this header, chosen per instance from the SN Utils popup or with `/htt` (Pro). Popped-out forms and lists can get a full-width header or a scope and update set pill. See [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header).
 
 ## Next Experience Workspaces
 
@@ -5342,6 +5367,89 @@ Scripts from NOW SDK applications load their code from EcmaScript Module records
 ## Version Tools
 
 See [Version Tools](https://snutils.com/docs/guide/lists-forms-ui/version-tools) for version history, the Versions modal, script comparisons, changed-field sorting, and field-level change percentages.
+
+
+---
+
+<!-- source: https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header -->
+
+# SN Utils Header and Picker Pill
+
+> Your instance, scope, update set and a Tools menu at the top of Lux, portals and popped-out forms and lists, Tools in the Next Experience header, or a compact pill with the scope and update set. Chosen per instance from the popup or with /htt. The Lux pill is free; the header is Pro.
+
+Where ServiceNow hides your application scope and update set, or shows no header at all, SN Utils puts them back in view. You choose per instance how:
+
+- **Header:** a row at the top of the page with your instance, the scope and update set, and a **Tools** menu.
+- **Pill:** a small pill with only the scope and update set.
+- **Off:** neither.
+
+> **Note**
+>
+> **Pro Feature:** The SN Utils header, the Tools menu and the pill on popped-out forms and lists require an SN Utils Pro or Enterprise subscription. A 14-day free trial is available. The pill in the Lux shell is free.
+
+## Choose Header, Pill or Off
+
+Open the SN Utils popup on a ServiceNow page. Its top bar shows the choice for the current instance:
+
+- **Header** shows the SN Utils header on this instance.
+- **Pill** shows the compact pill instead. It is offered where a pill exists: in the Lux shell, and on popped-out forms and lists.
+- **Off** hides both on this instance, also after a reload.
+
+You can also type `/htt` to switch the header on or off for the instance you are on. The choice is remembered per instance, so you can keep the header on in development and leave production quiet.
+
+## What the Header Shows
+
+From left to right:
+
+- **`/`** opens the slash command popup with your recent commands, and closes it again.
+- **Scope, update set and domain.** Click the scope to switch with `/sa`, the update set with `/su` and the domain with `/sd`. Alt+click the update set, or click the stacked icon next to it, for the [Update Set Manager](https://snutils.com/docs/guide/lists-forms-ui/update-set-manager). A Default update set is shown in red; you can turn this warning off in settings.
+- **Your instance:** the [Instance Tag](https://snutils.com/docs/guide/lists-forms-ui/favicon-instancetag) name, colour and clock, with its run and settings buttons. The floating tag is hidden while the header shows it. If you have not set up an Instance Tag for this instance yet, click the name to configure one. In Next Experience this is optional; see below.
+- **Tools** opens the Update Set Manager (`/usm`), the [Lux Inspector](https://snutils.com/docs/guide/lists-forms-ui/lux) (`/lux`, on Lux pages), [Code Search](https://snutils.com/docs/guide/slash-commands/code-search) (`/code`) and the [Script Runner](https://snutils.com/docs/guide/slash-commands/script-runner) (`/bgx`).
+- **×** closes the header and the pill on this instance. A short hint shows `/htt`, which brings the header back.
+
+The last item in Tools switches back: **Switch back to the pill** where a pill exists, otherwise **Turn off the SN Utils header**.
+
+## Where It Appears
+
+| Page | Header | Pill |
+|---|---|---|
+| **Lux shell** (`/aiux/ui/...`) | A full-width row above the shell. The shell gets shorter, so nothing is hidden behind it | Next to the sidebar, free |
+| **Other Lux apps**, such as the Lux builder | A full-width row |  |
+| **Next Experience** (`/now/...`) | Tools and the × at the right of the native header, after the avatar. The native header keeps its own scope and update set pickers, and your floating Instance Tag stays |  |
+| **Portals and standalone pages**, including custom portal addresses, Workflow Studio, Background Scripts and catalog pages | A full-width row; the page makes room for it |  |
+| **Forms and lists opened on their own** (for example `incident_list.do`) | A full-width row. Forms keep their bottom buttons in view and lists keep their paging | Bottom left |
+
+### In Next Experience
+
+In Next Experience the header stays in the native header bar, because a row above it would cut off the bottom of the page. That bar is busy already, so SN Utils adds only **Tools** and the × after the avatar. The scope and update set stay in the native pickers, and your floating [Instance Tag](https://snutils.com/docs/guide/lists-forms-ui/favicon-instancetag) stays where you dragged it.
+
+Prefer the instance in the header? Open **Tools** and choose **Show the Instance Tag here**. It then sits before Tools, as on the Lux header, and the floating tag is hidden. **Hide the Instance Tag here** puts the floating tag back. Both are remembered per instance.
+
+### The Pill
+
+The pill shows the same scope, update set and domain, and clicks work as in the header. Hover it to see more:
+
+- **The grip on its left** moves the pill. The place is remembered per instance; double-click the grip to put it back.
+- **The bar icon** switches to the header.
+- **The ×** hides the scope and update set on this instance, like `/hpt`.
+- **Tools** (Pro) is the grid icon, with the same menu as the header.
+
+On a form or list opened on its own, the pill sits at the bottom left:
+
+In the Lux shell the pill appears only when the shell shows its own scope picker, so users without access to the picker do not see it. More about Lux in [Lux Experience](https://snutils.com/docs/guide/lists-forms-ui/lux).
+
+## Header Pickers and `/hpt`
+
+The scope and update set follow the **Header Pickers** setting, as they do in the Next Experience header. `/hpt` hides them on one instance and shows them again, without changing the setting for other instances.
+
+The header does not depend on that setting: with the pickers hidden it stays, with your instance and Tools.
+
+## Good to Know
+
+- **Narrow windows:** labels drop, long names are shortened, and Tools and the × stay reachable. In Next Experience the native pickers get narrower first; with the Instance Tag in the header it goes next, and in the narrowest windows Tools steps aside.
+- **Global search** in Next Experience gets the room it needs while you search.
+- **Turning the header off** puts every page back exactly as it was, including the floating Instance Tag.
+- The header and pill never appear in reference lookup popups or on login and download pages.
 
 
 ---
@@ -7915,6 +8023,7 @@ Many options can be configured in `/manage` under **Settings**, including activa
 | `/tt` | Toggle between Polaris Dark and Light theme. Switches the Next Experience (Polaris) UI theme without going through settings. |
 | `/s2` | Toggle Select2 enhanced dropdown for the Application and Update Set picker in the banner. Replaces the default dropdowns with searchable Select2 widgets. |
 | `/hpt` | Header Pickers Toggle: show or hide the App/Update Set pickers on the *current* instance without flipping the global setting. Lets you keep them on in dev/test and off in production. Same effect as clicking the hover-× on the pickers. |
+| `/htt` | SN Utils Header Toggle (Pro): show or hide the SN Utils header (your instance, scope, update set and Tools) on the *current* instance, in Lux, Next Experience, portals and popped-out forms and lists. Also from the Header / Pill / Off choice in the popup. See [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header). |
 | `/itt` | Toggle the Instance Tag display on/off. Instance Tags are colored labels shown in the browser tab and header to help identify which instance you are working on (dev, test, prod). |
 | `/token` | Send the g_ck (CSRF) token to VS Code for Script Sync authentication. Used during Script Sync setup to establish a trusted connection between the browser and VS Code. |
 
@@ -9317,6 +9426,20 @@ Keyboard shortcuts let you trigger any slash command with a key combination — 
 7. Click **Save**
 
 Your shortcut is now active on all ServiceNow pages.
+
+## Shortcuts Saved from a ServiceNow Page
+
+The slash command bar has its own shortcut editor: select a command and click the **⋮** button in the input to add, change or delete its shortcut without leaving the page.
+
+A shortcut works on all your ServiceNow instances, so from 10.3.4.0 a save or delete that starts on a ServiceNow page is confirmed in a small SN Utils window before it applies. The window shows:
+
+- the key combination and the command
+- the command it replaces, when the key combination is already in use
+- the instance the request came from
+
+**Cancel** is selected by default. Nothing changes until you choose **Save shortcut** or **Delete shortcut**, and a shortcut you asked to delete keeps working until then. If your shortcuts changed while the window was open, it asks you to review the change again.
+
+Shortcuts edited on the Manage page are saved directly, without this window.
 
 ## Shortcut Fields
 
@@ -10901,6 +11024,7 @@ Look for the **clipboard** badge in the popup header and the **Copy** label in t
 - [Record Inspection & Field Editing](https://snutils.com/docs/guide/lists-forms-ui/record-inspection)
 - [Related List Condition Helper](https://snutils.com/docs/guide/lists-forms-ui/rlquery-helper)
 - [Script Editing & Recovery](https://snutils.com/docs/guide/lists-forms-ui/script-editing)
+- [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header)
 - [Tab Markers](https://snutils.com/docs/guide/lists-forms-ui/tab-markers)
 - [Technical Names](https://snutils.com/docs/guide/lists-forms-ui/technical-names)
 - [Themes & Theme Studio](https://snutils.com/docs/guide/lists-forms-ui/themes)

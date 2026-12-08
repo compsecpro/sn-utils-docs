@@ -1,6 +1,6 @@
 {
   "source": "https://snutils.com/docs",
-  "page_count": 95,
+  "page_count": 96,
   "error_count": 0,
   "pages": [
     {
@@ -377,9 +377,9 @@
       "title": "Lists, Forms & UI Enhancements",
       "description": "SN Utils features for Lists, Forms, and other ServiceNow user interfaces including workspaces and portals.",
       "section": "guide",
-      "last_updated": "November 17, 2026",
+      "last_updated": "December 7, 2026",
       "file": "pages/guide/lists-forms-ui/lists-forms-ui.md",
-      "chars": 3799
+      "chars": 3968
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/lists",
@@ -393,20 +393,20 @@
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/lux",
       "title": "Lux Experience",
-      "description": "SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, the Lux Inspector (/lux), and Lux widgets in Code Search.",
+      "description": "SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, your scope and update set always in view, the Lux Inspector (/lux), and Lux widgets in Code Search.",
       "section": "guide",
-      "last_updated": "November 23, 2026",
+      "last_updated": "December 7, 2026",
       "file": "pages/guide/lists-forms-ui/lux.md",
-      "chars": 6674
+      "chars": 8698
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/other-uis",
       "title": "Other UI Enhancements",
       "description": "SN Utils features for Next Experience, Workspaces, Background Scripts, Studio, and Service Portals.",
       "section": "guide",
-      "last_updated": "November 9, 2026",
+      "last_updated": "December 7, 2026",
       "file": "pages/guide/lists-forms-ui/other-uis.md",
-      "chars": 6165
+      "chars": 6699
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/paste-screenshots-files",
@@ -461,6 +461,15 @@
       "last_updated": "December 3, 2026",
       "file": "pages/guide/lists-forms-ui/script-editing.md",
       "chars": 4072
+    },
+    {
+      "url": "https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header",
+      "title": "SN Utils Header and Picker Pill",
+      "description": "Your instance, scope, update set and a Tools menu at the top of Lux, portals and popped-out forms and lists, Tools in the Next Experience header, or a compact pill with the scope and update set. Chosen per instance from the popup or with /htt. The Lux pill is free; the header is Pro.",
+      "section": "guide",
+      "last_updated": "December 7, 2026",
+      "file": "pages/guide/lists-forms-ui/sn-utils-header.md",
+      "chars": 6553
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/tab-markers",
@@ -647,9 +656,9 @@
       "title": "Cheat Sheet",
       "description": "SN Utils slash commands, keyboard shortcuts, dynamic time switches, and Free and Pro feature reference.",
       "section": "guide",
-      "last_updated": "December 3, 2026",
+      "last_updated": "December 7, 2026",
       "file": "pages/guide/slash-commands/cheatsheet.md",
-      "chars": 31773
+      "chars": 32143
     },
     {
       "url": "https://snutils.com/docs/guide/slash-commands/code-search-configuration",
@@ -746,9 +755,9 @@
       "title": "Keyboard Shortcuts",
       "description": "Map custom keyboard shortcuts to slash commands for instant access to your most-used actions.",
       "section": "guide",
-      "last_updated": "October 30, 2026",
+      "last_updated": "December 7, 2026",
       "file": "pages/guide/slash-commands/shortcuts.md",
-      "chars": 6420
+      "chars": 7321
     },
     {
       "url": "https://snutils.com/docs/guide/slash-commands/slash-commands",
@@ -829,7 +838,7 @@
       "section": "root",
       "last_updated": "",
       "file": "pages/index.md",
-      "chars": 7940
+      "chars": 8039
     },
     {
       "url": "https://snutils.com/docs/troubleshooting/basic-auth-login-prompt",

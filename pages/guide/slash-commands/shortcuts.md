@@ -3,7 +3,7 @@ title: "Keyboard Shortcuts"
 description: "Map custom keyboard shortcuts to slash commands for instant access to your most-used actions."
 source: "https://snutils.com/docs/guide/slash-commands/shortcuts"
 section: "guide"
-last_updated: "October 30, 2026"
+last_updated: "December 7, 2026"
 ---
 
 # Keyboard Shortcuts
@@ -27,6 +27,20 @@ Keyboard shortcuts let you trigger any slash command with a key combination — 
 7. Click **Save**
 
 Your shortcut is now active on all ServiceNow pages.
+
+## Shortcuts Saved from a ServiceNow Page
+
+The slash command bar has its own shortcut editor: select a command and click the **⋮** button in the input to add, change or delete its shortcut without leaving the page.
+
+A shortcut works on all your ServiceNow instances, so from 10.3.4.0 a save or delete that starts on a ServiceNow page is confirmed in a small SN Utils window before it applies. The window shows:
+
+- the key combination and the command
+- the command it replaces, when the key combination is already in use
+- the instance the request came from
+
+**Cancel** is selected by default. Nothing changes until you choose **Save shortcut** or **Delete shortcut**, and a shortcut you asked to delete keeps working until then. If your shortcuts changed while the window was open, it asks you to review the change again.
+
+Shortcuts edited on the Manage page are saved directly, without this window.
 
 ## Shortcut Fields
 

@@ -3,7 +3,7 @@ title: "Cheat Sheet"
 description: "SN Utils slash commands, keyboard shortcuts, dynamic time switches, and Free and Pro feature reference."
 source: "https://snutils.com/docs/guide/slash-commands/cheatsheet"
 section: "guide"
-last_updated: "December 3, 2026"
+last_updated: "December 7, 2026"
 ---
 
 # Cheat Sheet
@@ -168,6 +168,7 @@ Many options can be configured in `/manage` under **Settings**, including activa
 | `/tt` | Toggle between Polaris Dark and Light theme. Switches the Next Experience (Polaris) UI theme without going through settings. |
 | `/s2` | Toggle Select2 enhanced dropdown for the Application and Update Set picker in the banner. Replaces the default dropdowns with searchable Select2 widgets. |
 | `/hpt` | Header Pickers Toggle: show or hide the App/Update Set pickers on the *current* instance without flipping the global setting. Lets you keep them on in dev/test and off in production. Same effect as clicking the hover-× on the pickers. |
+| `/htt` | SN Utils Header Toggle (Pro): show or hide the SN Utils header (your instance, scope, update set and Tools) on the *current* instance, in Lux, Next Experience, portals and popped-out forms and lists. Also from the Header / Pill / Off choice in the popup. See [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header). |
 | `/itt` | Toggle the Instance Tag display on/off. Instance Tags are colored labels shown in the browser tab and header to help identify which instance you are working on (dev, test, prod). |
 | `/token` | Send the g_ck (CSRF) token to VS Code for Script Sync authentication. Used during Script Sync setup to establish a trusted connection between the browser and VS Code. |
 

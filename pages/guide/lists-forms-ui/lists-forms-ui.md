@@ -3,7 +3,7 @@ title: "Lists, Forms & UI Enhancements"
 description: "SN Utils features for Lists, Forms, and other ServiceNow user interfaces including workspaces and portals."
 source: "https://snutils.com/docs/guide/lists-forms-ui/lists-forms-ui"
 section: "guide"
-last_updated: "November 17, 2026"
+last_updated: "December 7, 2026"
 ---
 
 # Lists, Forms & UI Enhancements
@@ -38,6 +38,7 @@ This section covers enhancements for:
 - [Script Editing & Recovery](https://snutils.com/docs/guide/lists-forms-ui/script-editing) - Recover unsaved script changes, open the full-screen editor, and look up properties and messages.
 - [Version Tools](https://snutils.com/docs/guide/lists-forms-ui/version-tools) - Review version history, compare scripts, sort changed fields, and see the percentage changed per field.
 - [Other UIs](https://snutils.com/docs/guide/lists-forms-ui/other-uis) - Workspaces, Background Scripts, Studio, and more
+- [SN Utils Header](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header) - Your instance, scope, update set and Tools at the top of the page, or a compact pill
 - [Favicon & InstanceTag](https://snutils.com/docs/guide/lists-forms-ui/favicon-instancetag) - Visual instance identification
 - [Quick Ring & Middle-click](https://snutils.com/docs/guide/lists-forms-ui/quick-ring-middle-click) - Quick Ring and middle-click for commands at the cursor
 - [RLQUERY Helper](https://snutils.com/docs/guide/lists-forms-ui/rlquery-helper) - Build related list conditions visually (Pro)

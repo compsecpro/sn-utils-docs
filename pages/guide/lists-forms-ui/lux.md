@@ -1,14 +1,14 @@
 ---
 title: "Lux Experience"
-description: "SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, the Lux Inspector (/lux), and Lux widgets in Code Search."
+description: "SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, your scope and update set always in view, the Lux Inspector (/lux), and Lux widgets in Code Search."
 source: "https://snutils.com/docs/guide/lists-forms-ui/lux"
 section: "guide"
-last_updated: "November 23, 2026"
+last_updated: "December 7, 2026"
 ---
 
 # Lux Experience
 
-> SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, the Lux Inspector (/lux), and Lux widgets in Code Search.
+> SN Utils in the ServiceNow Lux experience: slash commands inside the Lux shell, your scope and update set always in view, the Lux Inspector (/lux), and Lux widgets in Code Search.
 
 Lux is the experience ServiceNow introduced with the Brazil release. Its navigation, home page and a growing number of applications are built from Lit web components and served under `/aiux/`. Classic forms and lists still exist: they open inside the Lux shell.
 
@@ -22,6 +22,24 @@ Open the slash command popup anywhere in the Lux shell, as you do in the classic
 - **Classic pages open inside the shell.** Type a table name or a command that opens a classic page and it loads in place. From a Lux page such as Home, it opens inside the shell in the same tab.
 - **Cmd/Ctrl+Enter** still opens the result in a new tab.
 - **`/pop`** takes a classic page out of the Lux shell, and puts it back.
+
+## Scope and Update Set in the Lux Shell
+
+The Lux shell keeps the application scope and update set behind the globe button in the sidebar footer. SN Utils shows them in a small pill next to the sidebar, so you can see where your changes go without opening the picker.
+
+- **Click the scope** to switch application with `/sa`, or **click the update set** to switch with `/su`. On a domain-separated instance outside global, the domain appears too and opens `/sd`.
+- **The stacked icon or Alt+click on the update set** opens the [Update Set Manager](https://snutils.com/docs/guide/lists-forms-ui/update-set-manager).
+- **A Default update set is shown in red**, like the header pickers in Next Experience. You can turn this warning off in settings.
+- **It stays current.** A switch in the native picker or in another tab shows up in the pill without a reload.
+- **Tools** (Pro): the grid icon on the pill opens a short menu with the Update Set Manager (`/usm`), the Lux Inspector (`/lux`), Code Search (`/code`) and the Script Runner (`/bgx`).
+- **Move it** by dragging the grip that appears on its left edge when you hover the pill. The place is remembered per instance; double-click the grip to put the pill back beside the sidebar.
+- **Hide it on one instance** by hovering the pill and clicking the small ×, or with `/hpt`. Run `/hpt` again to bring it back.
+
+The pill follows the **Header Pickers** setting and appears only when the Lux shell shows its own scope picker, so users without access to the picker do not see it.
+
+### Show It as a Header at the Top
+
+With Pro, the pill can become a full-width header above the Lux shell, with your Instance Tag and a Tools menu on the right. Hover the pill and click the bar icon, choose **Header** in the SN Utils popup, or run `/htt`. The shell gets shorter, so nothing is hidden behind it. See [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header).
 
 ## Lux Inspector (/lux)
 

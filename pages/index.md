@@ -73,6 +73,7 @@ generated: true
 - [Record Inspection & Field Editing](https://snutils.com/docs/guide/lists-forms-ui/record-inspection)
 - [Related List Condition Helper](https://snutils.com/docs/guide/lists-forms-ui/rlquery-helper)
 - [Script Editing & Recovery](https://snutils.com/docs/guide/lists-forms-ui/script-editing)
+- [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header)
 - [Tab Markers](https://snutils.com/docs/guide/lists-forms-ui/tab-markers)
 - [Technical Names](https://snutils.com/docs/guide/lists-forms-ui/technical-names)
 - [Themes & Theme Studio](https://snutils.com/docs/guide/lists-forms-ui/themes)

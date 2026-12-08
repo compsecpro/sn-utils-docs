@@ -3,7 +3,7 @@ title: "Other UI Enhancements"
 description: "SN Utils features for Next Experience, Workspaces, Background Scripts, Studio, and Service Portals."
 source: "https://snutils.com/docs/guide/lists-forms-ui/other-uis"
 section: "guide"
-last_updated: "November 9, 2026"
+last_updated: "December 7, 2026"
 ---
 
 # Other UI Enhancements
@@ -32,6 +32,11 @@ SN Utils can add pickers in the header (like in UI16) without taking extra scree
 - CTRL-Click / CMD-Click to activate matching slash command
 - Optional warning when default update set is active
 - **Hide on a single instance:** hover the pickers and click the small × that appears, or run `/hpt`, to silence the header pickers on *this* instance only — the global setting stays on for every other instance. Use `/hpt` again to turn them back on.
+- **In the Lux shell**, the scope and update set appear in a pill next to the sidebar. See [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header).
+
+### The SN Utils Header
+
+Your instance and a **Tools** menu at the right of this header, chosen per instance from the SN Utils popup or with `/htt` (Pro). Popped-out forms and lists can get a full-width header or a scope and update set pill. See [SN Utils Header and Picker Pill](https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header).
 
 ## Next Experience Workspaces
 
