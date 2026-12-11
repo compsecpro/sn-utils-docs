@@ -3,7 +3,7 @@ title: "Cheat Sheet"
 description: "SN Utils slash commands, keyboard shortcuts, dynamic time switches, and Free and Pro feature reference."
 source: "https://snutils.com/docs/guide/slash-commands/cheatsheet"
 section: "guide"
-last_updated: "December 7, 2026"
+last_updated: "December 10, 2026"
 ---
 
 # Cheat Sheet
@@ -186,6 +186,7 @@ Many options can be configured in `/manage` under **Settings**, including activa
 | `/diff1` | Send the current record's XML to the left side of the SN Utils diff viewer. First step in comparing two records. |
 | `/diff2` | Send the current record's XML to the right side of the SN Utils diff viewer. Opens the diff tab showing a side-by-side comparison with the record previously loaded via `/diff1`. |
 | `/diffenv instance` | Compare the current record's XML with the same record on a different instance. For example `/diffenv dev` fetches the record from the dev instance and shows a side-by-side diff. You must be logged into both instances. |
+| `/upgradediff` | Open the [Simplified Layout Diff](https://snutils.com/docs/guide/lists-forms-ui/version-tools#simplified-layout-diff) for the current Upgrade Details, Version, Customer Update, or layout record, or on a version Compare page. Shows the added, removed, moved, and modified items of a form layout, form section, list layout, related list, or choice list side by side instead of XML. |
 | `/link` Pro | Copy a rich hyperlink to the clipboard for the current saved record or filtered list. Rich-text destinations receive the hyperlink; plain-text destinations receive its label and short canonical URL. On any other page (a dashboard, portal page, or admin console) it copies the page URL labelled by the browser tab title. |
 | `/copycells` | Copy the values of currently selected cells in a list view to the clipboard. Use `/copycells -s` to copy sys_ids instead of display values. Use the native list cell selection before running the command. |
 | `/copycolumn` | Copy all values from the currently selected column in a list view to the clipboard. Use `/copycolumn -s` to copy sys_ids. Useful for extracting a column of data for use in spreadsheets or scripts. |

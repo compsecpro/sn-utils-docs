@@ -3,7 +3,7 @@ title: "Utility Commands"
 description: "SN Utils utility slash commands for switching scope, impersonating, elevating roles, and other common tasks."
 source: "https://snutils.com/docs/guide/slash-commands/utility-commands"
 section: "guide"
-last_updated: "November 19, 2026"
+last_updated: "December 10, 2026"
 ---
 
 # Utility Commands
@@ -203,6 +203,8 @@ Compare two records:
 The diff always uses the record shown on screen: when a Workspace or Next Experience page keeps an earlier form around after you navigate, the record is taken from the page address instead. Results go to the diff tab that `/diff1` opened, so older diff tabs are left alone.
 
 In the diff tab, switch between **Side by Side** and **Inline**, and turn on **Wrap lines** to keep long script lines in view instead of scrolling sideways. The wrap choice is remembered.
+
+When both records are a form layout, form section, list layout, related list, or choice list, the diff tab opens as a [Simplified Layout Diff](https://snutils.com/docs/guide/lists-forms-ui/version-tools#simplified-layout-diff): a table of the added, removed, moved, and modified items instead of XML. Run `/upgradediff` on an Upgrade Details, Version, or Customer Update record to compare its versions that way.
 
 **Cross-instance comparison:** Use `/diffenv <instancename>` to compare the same record across instances (must be logged into both). Running `/diffenv` without an argument shows the same instance picker as `/env`, letting you pick the target instance from a list.
 

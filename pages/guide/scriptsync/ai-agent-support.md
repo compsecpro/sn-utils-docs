@@ -3,7 +3,7 @@ title: "AI Agent Support"
 description: "Use AI coding assistants like Cursor, GitHub Copilot, and Windsurf with sn-scriptsync for automated ServiceNow development."
 source: "https://snutils.com/docs/guide/scriptsync/ai-agent-support"
 section: "guide"
-last_updated: "November 18, 2026"
+last_updated: "December 10, 2026"
 ---
 
 # AI Agent Support
@@ -258,7 +258,7 @@ The same commands work over both transports. The authoritative list for your ins
 
 **Browser debugger (CDP)** — *needs the Debug edition build + a Pro subscription, off by default*
 
-These commands drive the connected ServiceNow tab through the Chrome DevTools Protocol (`chrome.debugger`) for things the normal content-script bridge can't do — network bodies, console errors, beyond-viewport screenshots, and captured dialog text. They are an **escalation**: reach for the `g_form` / REST commands first.
+These commands drive the connected ServiceNow tab through the Chrome DevTools Protocol (`chrome.debugger`) for things the normal content-script bridge can't do: network bodies, console errors, beyond-viewport screenshots, captured dialog text, and measurements of a slow page. They are an **escalation**: reach for the `g_form` / REST commands first.
 
 > **Warning**
 >
@@ -266,14 +266,18 @@ These commands drive the connected ServiceNow tab through the Chrome DevTools Pr
 
 | Command | Description |
 |---|---|
-| `start_network_capture` | Start recording network traffic (method/URL/headers and, by default, **response bodies**). Supports `urlFilter`, `includeBodies`, `includeTypes`, `maxEntries`, `maxBodyBytes` |
-| `stop_network_capture` | Stop the capture and return the recorded requests; detaches the debugger unless another capture/handler is still active |
+| `start_network_capture` | Start recording network traffic (method/URL/headers, timing per request and, by default, **response bodies**). Supports `urlFilter`, `includeBodies`, `includeTypes`, `maxEntries`, `maxBodyBytes`, `headers` (`all` / `safe` / `none`) and `metadataOnly` (timing, sizes and addresses only: no bodies, submitted data, cookies or tokens) |
+| `stop_network_capture` | Stop the capture and return the recorded requests with timing phases, frame and source per request and a summary; `saveToFile` writes the list to `captures/` in the workspace and returns the summary with the file path, `summaryOnly` returns the summary alone. Detaches the debugger unless another capture/handler is still active |
 | `start_console_capture` | Start capturing `console.*` output, log entries, and **uncaught exceptions** |
 | `stop_console_capture` | Stop the capture and return the collected entries (`kind`: `console` / `log` / `exception`) |
 | `capture_full_page` | Full-page (entire scrollable page) or single-element (`selector`) screenshot saved under `screenshots/`. Needs no per-tab grant, unlike `take_screenshot` |
 | `set_dialog_handler` | Auto-answer and **record** native `confirm()` / `alert()` / `prompt()` / `beforeunload` dialogs (`autoAccept`, `promptText`). Persists across navigations |
 | `clear_dialog_handler` | Remove the dialog handler and return the dialogs intercepted while it was active |
 | `debugger_detach` | Force-detach the debugger and drop the banner — a safety net if a session was left open |
+| `get_page_metrics` | JS heap, DOM nodes, documents, frames and event listeners of the tab, and element counts per frame. With `sampleMs` also the main-thread work (tasks, script, layout, style) during that window |
+| `get_load_timing` | Per frame: navigation timing, first paint, long tasks and the ServiceNow load marks of a classic page. Works after the page has loaded |
+| `start_lifecycle_capture` | Start recording navigation and load milestones per frame (DOMContentLoaded, load, network idle, first paint) |
+| `stop_lifecycle_capture` | Stop the capture and return the milestones per frame, the event timeline and the main-thread work during the capture. `saveToFile` writes the timeline to `captures/` in the workspace |
 
 A typical "why did that request fail?" loop:
 
@@ -285,7 +289,18 @@ stop_network_capture   (inspect status + response body)
 stop_console_capture   (inspect client-side errors)
 ```
 
-All browser-debugger commands share these error codes: `E_PRO_REQUIRED`, `E_DISABLED`, `E_CDP_UNAVAILABLE`, `E_DEBUGGER_BUSY`, `E_NO_TAB`, `E_BROWSER_DISCONNECTED`, `E_TIMEOUT` (plus `E_NO_ELEMENT` for `capture_full_page` with a `selector`).
+To find out why a page is slow, measure one load without capturing its data. The results share a clock and frame ids, so requests can be placed between the load milestones of their frame. See [Find Out Why a Page Is Slow](https://snutils.com/docs/guide/scriptsync/browser-debugger#find-out-why-a-page-is-slow) for how to read them.
+
+```
+start_network_capture     (metadataOnly: true)
+start_lifecycle_capture
+→ navigate                (the page being measured)
+stop_lifecycle_capture
+stop_network_capture      (saveToFile: true)
+get_load_timing
+```
+
+All browser-debugger commands share these error codes: `E_PRO_REQUIRED`, `E_DISABLED`, `E_CDP_UNAVAILABLE`, `E_DEBUGGER_BUSY`, `E_NO_TAB`, `E_BROWSER_DISCONNECTED`, `E_TIMEOUT` (plus `E_NO_ELEMENT` for `capture_full_page` with a `selector`, and `E_UNSUPPORTED_HELPER` when the Debug edition is older than a command or option).
 
 ### Writing many records at once
 

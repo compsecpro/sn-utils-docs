@@ -510,29 +510,29 @@
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/version-tools",
       "title": "Version Tools",
-      "description": "Review version history with /versions, compare scripts, sort changed fields first, and see the percentage changed per field.",
+      "description": "Review version history with /versions, compare scripts, compare form and list layouts side by side, sort changed fields first, and see the percentage changed per field.",
       "section": "guide",
-      "last_updated": "November 12, 2026",
+      "last_updated": "December 10, 2026",
       "file": "pages/guide/lists-forms-ui/version-tools.md",
-      "chars": 4083
+      "chars": 6420
     },
     {
       "url": "https://snutils.com/docs/guide/scriptsync/ai-agent-support",
       "title": "AI Agent Support",
       "description": "Use AI coding assistants like Cursor, GitHub Copilot, and Windsurf with sn-scriptsync for automated ServiceNow development.",
       "section": "guide",
-      "last_updated": "November 18, 2026",
+      "last_updated": "December 10, 2026",
       "file": "pages/guide/scriptsync/ai-agent-support.md",
-      "chars": 34899
+      "chars": 36658
     },
     {
       "url": "https://snutils.com/docs/guide/scriptsync/browser-debugger",
       "title": "Browser Debugger Capture",
-      "description": "Set up the SN Utils Debug edition and ScriptSync browser debugger for approval-free screenshots, console errors, network traffic, and native dialogs.",
+      "description": "Set up the SN Utils Debug edition and ScriptSync browser debugger for approval-free screenshots, console errors, network traffic, native dialogs, and page performance measurements.",
       "section": "guide",
-      "last_updated": "September 23, 2026",
+      "last_updated": "December 10, 2026",
       "file": "pages/guide/scriptsync/browser-debugger.md",
-      "chars": 6080
+      "chars": 12550
     },
     {
       "url": "https://snutils.com/docs/guide/scriptsync/now-sdk-deploy",
@@ -656,9 +656,9 @@
       "title": "Cheat Sheet",
       "description": "SN Utils slash commands, keyboard shortcuts, dynamic time switches, and Free and Pro feature reference.",
       "section": "guide",
-      "last_updated": "December 7, 2026",
+      "last_updated": "December 10, 2026",
       "file": "pages/guide/slash-commands/cheatsheet.md",
-      "chars": 32143
+      "chars": 32545
     },
     {
       "url": "https://snutils.com/docs/guide/slash-commands/code-search-configuration",
@@ -782,9 +782,9 @@
       "title": "Utility Commands",
       "description": "SN Utils utility slash commands for switching scope, impersonating, elevating roles, and other common tasks.",
       "section": "guide",
-      "last_updated": "November 19, 2026",
+      "last_updated": "December 10, 2026",
       "file": "pages/guide/slash-commands/utility-commands.md",
-      "chars": 10280
+      "chars": 10693
     },
     {
       "url": "https://snutils.com/docs/guide/slash-commands/variables-helper-methods",

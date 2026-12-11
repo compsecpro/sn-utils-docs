@@ -5947,11 +5947,11 @@ Open an in-progress update set that belongs to another application and ServiceNo
 
 # Version Tools
 
-> Review version history with /versions, compare scripts, sort changed fields first, and see the percentage changed per field.
+> Review version history with /versions, compare scripts, compare form and list layouts side by side, sort changed fields first, and see the percentage changed per field.
 
 Version Tools help you find an earlier version of a ServiceNow record and understand what changed. Open version history from a form, compare a script in the full-screen editor, or review fields on a ServiceNow Compare page.
 
-Version history and the editor's version comparison are available in Free. The Compare page layout, changed-field sorting, and field-level change percentages are available with Pro and during an active trial.
+Version history, the editor's version comparison, and the Simplified Layout Diff are available in Free. The Compare page layout, changed-field sorting, and field-level change percentages are available with Pro and during an active trial.
 
 ## Open Version History
 
@@ -5972,6 +5972,29 @@ SN Utils adds this link in your browser. It does not create a ServiceNow UI Acti
 
 Selecting a version opens a comparison; it does not save that version back to the record.
 
+## Simplified Layout Diff
+
+ServiceNow saves a form layout, form section, list layout, related list, or choice list as one block of XML. Its own comparison therefore shows two long XML values for these records, and you have to find the difference yourself. The Simplified Layout Diff reads both versions and puts the items side by side: which fields, columns, related lists, or choices were added, removed, moved, or modified, each with its position.
+
+### Open It
+
+- **Upgrade Details**: on a skipped form layout, form section, list layout, related list, or choice list, click **[SN Utils] Simplified Layout Diff** in the form header. It compares your current version with the incoming upgrade. When the incoming version is the only one saved on the instance, the button tells you so, as there is nothing to compare it with.
+- **Compare to Current and other version Compare pages**: the same button sits beside **Revert to Selected Version**. It compares the versions the page shows, in the same left and right order.
+- **A Version, Customer Update, or layout record**: run `/upgradediff`.
+- **`/diff1` and `/diff2`, and Compare in the Activity Feed**: when both sides are a layout or choice list, the Diff Viewer opens in the simplified view on its own.
+
+### Read the Comparison
+
+- The **Status** column marks each item as **Added**, **Removed**, **Moved** (with the position it came from or went to), **Modified** (with the changed attributes), or **Unchanged**. The counts above the table give the totals.
+- **Changes only** hides the unchanged items.
+- **Original version** and **Modified version** let you choose any two saved versions of the record, for example the base system version beside an earlier update set.
+- **Copy summary** copies the changes as a Markdown table, ready to paste into the comment or work notes of the upgrade record.
+- **Raw XML** switches to the normal text comparison of the two XML values, and **Simplified Layout** switches back.
+
+Choice lists are grouped per language.
+
+The Simplified Layout Diff only reads versions with your own session. It does not revert, merge, or resolve anything: use ServiceNow's own actions on the Upgrade Details or Compare page for that.
+
 ## Changed Fields First Pro
 
 On ServiceNow Compare pages, Pro puts changed fields at the top so you can review them without scrolling through unchanged values. A compact toolbar, readable field labels, and subtle highlighting help you scan the comparison.
@@ -5990,7 +6013,7 @@ The percentage aligns unchanged characters and measures the changed content rela
 
 - [Script Editing & Recovery](https://snutils.com/docs/guide/lists-forms-ui/script-editing): recover unsaved edits, use the full-screen editor, and look up properties and messages.
 - [Forms](https://snutils.com/docs/guide/lists-forms-ui/forms): form shortcuts and navigation.
-- [Slash Command Cheat Sheet](https://snutils.com/docs/guide/slash-commands/cheatsheet#data-and-record-commands): `/versions`, `/diff1`, `/diff2`, and `/diffenv`.
+- [Slash Command Cheat Sheet](https://snutils.com/docs/guide/slash-commands/cheatsheet#data-and-record-commands): `/versions`, `/diff1`, `/diff2`, `/diffenv`, and `/upgradediff`.
 
 
 ---
@@ -6249,7 +6272,7 @@ The same commands work over both transports. The authoritative list for your ins
 
 **Browser debugger (CDP)** — *needs the Debug edition build + a Pro subscription, off by default*
 
-These commands drive the connected ServiceNow tab through the Chrome DevTools Protocol (`chrome.debugger`) for things the normal content-script bridge can't do — network bodies, console errors, beyond-viewport screenshots, and captured dialog text. They are an **escalation**: reach for the `g_form` / REST commands first.
+These commands drive the connected ServiceNow tab through the Chrome DevTools Protocol (`chrome.debugger`) for things the normal content-script bridge can't do: network bodies, console errors, beyond-viewport screenshots, captured dialog text, and measurements of a slow page. They are an **escalation**: reach for the `g_form` / REST commands first.
 
 > **Warning**
 >
@@ -6257,14 +6280,18 @@ These commands drive the connected ServiceNow tab through the Chrome DevTools Pr
 
 | Command | Description |
 |---|---|
-| `start_network_capture` | Start recording network traffic (method/URL/headers and, by default, **response bodies**). Supports `urlFilter`, `includeBodies`, `includeTypes`, `maxEntries`, `maxBodyBytes` |
-| `stop_network_capture` | Stop the capture and return the recorded requests; detaches the debugger unless another capture/handler is still active |
+| `start_network_capture` | Start recording network traffic (method/URL/headers, timing per request and, by default, **response bodies**). Supports `urlFilter`, `includeBodies`, `includeTypes`, `maxEntries`, `maxBodyBytes`, `headers` (`all` / `safe` / `none`) and `metadataOnly` (timing, sizes and addresses only: no bodies, submitted data, cookies or tokens) |
+| `stop_network_capture` | Stop the capture and return the recorded requests with timing phases, frame and source per request and a summary; `saveToFile` writes the list to `captures/` in the workspace and returns the summary with the file path, `summaryOnly` returns the summary alone. Detaches the debugger unless another capture/handler is still active |
 | `start_console_capture` | Start capturing `console.*` output, log entries, and **uncaught exceptions** |
 | `stop_console_capture` | Stop the capture and return the collected entries (`kind`: `console` / `log` / `exception`) |
 | `capture_full_page` | Full-page (entire scrollable page) or single-element (`selector`) screenshot saved under `screenshots/`. Needs no per-tab grant, unlike `take_screenshot` |
 | `set_dialog_handler` | Auto-answer and **record** native `confirm()` / `alert()` / `prompt()` / `beforeunload` dialogs (`autoAccept`, `promptText`). Persists across navigations |
 | `clear_dialog_handler` | Remove the dialog handler and return the dialogs intercepted while it was active |
 | `debugger_detach` | Force-detach the debugger and drop the banner — a safety net if a session was left open |
+| `get_page_metrics` | JS heap, DOM nodes, documents, frames and event listeners of the tab, and element counts per frame. With `sampleMs` also the main-thread work (tasks, script, layout, style) during that window |
+| `get_load_timing` | Per frame: navigation timing, first paint, long tasks and the ServiceNow load marks of a classic page. Works after the page has loaded |
+| `start_lifecycle_capture` | Start recording navigation and load milestones per frame (DOMContentLoaded, load, network idle, first paint) |
+| `stop_lifecycle_capture` | Stop the capture and return the milestones per frame, the event timeline and the main-thread work during the capture. `saveToFile` writes the timeline to `captures/` in the workspace |
 
 A typical "why did that request fail?" loop:
 
@@ -6276,7 +6303,18 @@ stop_network_capture   (inspect status + response body)
 stop_console_capture   (inspect client-side errors)
 ```
 
-All browser-debugger commands share these error codes: `E_PRO_REQUIRED`, `E_DISABLED`, `E_CDP_UNAVAILABLE`, `E_DEBUGGER_BUSY`, `E_NO_TAB`, `E_BROWSER_DISCONNECTED`, `E_TIMEOUT` (plus `E_NO_ELEMENT` for `capture_full_page` with a `selector`).
+To find out why a page is slow, measure one load without capturing its data. The results share a clock and frame ids, so requests can be placed between the load milestones of their frame. See [Find Out Why a Page Is Slow](https://snutils.com/docs/guide/scriptsync/browser-debugger#find-out-why-a-page-is-slow) for how to read them.
+
+```
+start_network_capture     (metadataOnly: true)
+start_lifecycle_capture
+→ navigate                (the page being measured)
+stop_lifecycle_capture
+stop_network_capture      (saveToFile: true)
+get_load_timing
+```
+
+All browser-debugger commands share these error codes: `E_PRO_REQUIRED`, `E_DISABLED`, `E_CDP_UNAVAILABLE`, `E_DEBUGGER_BUSY`, `E_NO_TAB`, `E_BROWSER_DISCONNECTED`, `E_TIMEOUT` (plus `E_NO_ELEMENT` for `capture_full_page` with a `selector`, and `E_UNSUPPORTED_HELPER` when the Debug edition is older than a command or option).
 
 ### Writing many records at once
 
@@ -6438,9 +6476,9 @@ Comprehensive security measures protect your workspace and ServiceNow instance:
 
 # Browser Debugger Capture
 
-> Set up the SN Utils Debug edition and ScriptSync browser debugger for approval-free screenshots, console errors, network traffic, and native dialogs.
+> Set up the SN Utils Debug edition and ScriptSync browser debugger for approval-free screenshots, console errors, network traffic, native dialogs, and page performance measurements.
 
-The Debug edition gives your ScriptSync agent a deeper browser-debugging skill set: it can read console errors, monitor network traffic and response bodies, capture full pages or individual elements, and handle native dialogs. Unlike the regular `take_screenshot` command, debugger screenshots do not require clicking the SN Utils extension icon for each new tab.
+The Debug edition gives your ScriptSync agent a deeper browser-debugging skill set: it can read console errors, monitor network traffic and response bodies, capture full pages or individual elements, handle native dialogs, and measure why a page is slow. Unlike the regular `take_screenshot` command, debugger screenshots do not require clicking the SN Utils extension icon for each new tab.
 
 > **Warning**
 >
@@ -6507,16 +6545,82 @@ When ScriptSync recognizes the Debug edition, its connection log confirms that f
 | Command | Capability |
 |---|---|
 | `capture_full_page` | Capture the viewport, an entire scrollable page, or one element selected with CSS |
-| `start_network_capture` / `stop_network_capture` | Record request details and response bodies while reproducing a problem |
+| `start_network_capture` / `stop_network_capture` | Record request details, timing per request and response bodies while reproducing a problem. With `metadataOnly` it records timing, sizes and addresses only |
 | `start_console_capture` / `stop_console_capture` | Collect console messages, log entries, and uncaught exceptions |
 | `set_dialog_handler` / `clear_dialog_handler` | Handle and record native alerts, confirms, prompts, and before-unload dialogs |
+| `start_lifecycle_capture` / `stop_lifecycle_capture` | Record when each frame navigates and reaches DOMContentLoaded, load, network idle and first paint |
+| `get_load_timing` | Read navigation timing, long tasks and the ServiceNow load marks of each frame, after the page has loaded |
+| `get_page_metrics` | Read JS heap, DOM nodes, event listeners and element counts per frame, and optionally the main-thread work during a short window |
 | `debugger_detach` | Force the debugger to detach from the tab |
 
 For a quick screenshot of the visible viewport, the free `take_screenshot` command remains available. Click the SN Utils icon on the target tab when prompted, then retry. Use `capture_full_page` when you want automation without that per-tab approval, the entire page, or a specific component.
 
+## Find Out Why a Page Is Slow
+
+The performance commands answer the questions you would otherwise work through in the DevTools Network and Performance panels, and hand the numbers to your agent. They are part of the Agent API of the ScriptSync VS Code extension and need the current Debug edition; an older one answers `E_UNSUPPORTED_HELPER`. The standalone `snu` bridge uses the debugger for screenshots only.
+
+Ask your agent in plain words, for example:
+
+> The incident form on dev takes long to open. Measure a load with the browser debugger in metadata-only mode and tell me whether the time goes to the server, the browser, or something else.
+
+A typical measurement of one page load:
+
+```
+start_network_capture     (metadataOnly: true)
+start_lifecycle_capture
+→ navigate                (the page being measured)
+stop_lifecycle_capture    (load milestones per frame, main-thread work)
+stop_network_capture      (saveToFile: true; totals and the slowest requests come back, the full list goes to a file)
+get_load_timing           (navigation timing, long tasks, ServiceNow load marks)
+```
+
+For a page that is sluggish while you work on it, `get_page_metrics` with `sampleMs` measures the work the tab does during a few seconds, and two calls some time apart show whether memory, DOM size or the number of event listeners keeps growing.
+
+### What you get
+
+| Question | Where the answer is |
+|---|---|
+| Is the server slow, or the browser? | `timing.waitMs` per request is the time waiting for the server. Long tasks and script time are the browser's own work |
+| Which phase of a request takes the time? | `timing` per request: queueing, DNS, connect, TLS, send, wait and download, like the DevTools Timing tab. It also reports the protocol and whether the connection was reused |
+| The shell or the page inside it? | Every result is per frame. `gsft_main` is the classic page inside the Next Experience shell, and `startedAfterMainMs` is how long after the shell it started loading |
+| The instance, an extension, or a third party? | Each request has a `source` (where it went) and an `initiator` (who started it). The capture summary totals requests and bytes for both, and per resource type and per frame |
+| Which extension adds load? | `byExtension` in the summary lists each browser extension with the files the page loaded from it and the requests its scripts started, also when a page library made the request for them. SN Utils itself is marked |
+| What does ServiceNow itself report? | On classic pages `get_load_timing` returns the platform's own load marks (parse, css, script, database context) as phases |
+| Is the page growing? | `get_page_metrics`: JS heap, DOM nodes, event listeners, and element counts per frame including shadow DOM |
+
+Network entries and lifecycle events use the same browser clock and the same frame ids, so a request can be placed between the load milestones of its frame.
+
+### Summary in the conversation, details in a file
+
+A page load is hundreds of requests. With `saveToFile: true`, `stop_network_capture` and `stop_lifecycle_capture` answer with the summary and write the complete result to a JSON file under `captures/` in your workspace. Your agent then searches that file for the requests it needs, and the full list never passes through the conversation.
+
+- Pass `fileName` to choose the name. An existing file is never replaced.
+- The `captures/` folder gets a `.gitignore` when it is created. A file from a capture that was not metadata-only can hold response bodies and session headers, so keep it out of your repository and delete it when you are done.
+- `summaryOnly: true` returns the summary and keeps the list nowhere.
+
+### Metadata-only capture
+
+`start_network_capture` with `metadataOnly: true` is the mode for performance work, and the one to use on a production instance:
+
+- No response bodies and no submitted data. A request that sent data is only marked as such.
+- Only headers that describe caching, compression and timing are kept, such as `Cache-Control`, `Content-Type`, `Content-Encoding`, `ETag` and `Server-Timing`. `Cookie`, `Set-Cookie`, `Authorization` and `X-UserToken` are never included.
+- Credential-like query values are masked, for example `sysparm_ck=[redacted]`.
+
+If you want bodies but not session headers, use `headers: "safe"` on a normal capture. A helper that cannot apply these restrictions refuses the capture; it never falls back to a full one.
+
+`get_page_metrics`, `get_load_timing` and the lifecycle capture return numbers, frame addresses and a few fixed words only. To read a page's own timing they run a fixed, read-only script in each frame. Your agent cannot supply a script of its own through these commands, and text found on the page is not returned.
+
+### Limits
+
+- Chrome does not offer CPU profiles or heap snapshots to extensions. For function-level profiling use Chrome DevTools itself.
+- The JS heap is reported for the tab as a whole. The Next Experience shell and the classic page inside it share one browser process, so the heap cannot be split between them; element counts can.
+- A frame from another site, such as an embedded third-party page, runs in its own browser process. Its document request is listed, but the frame's own requests, DOM and timing are not.
+- Main-thread work is counted only while it is being measured, so it is always reported for a window (a lifecycle capture, or `sampleMs`), never as a total since page load.
+- One measurement is an observation. A first load and a cached load differ a lot, so measure twice before drawing conclusions.
+
 ## Chrome's Debugging Banner
 
-While the debugger is attached, Chrome displays an unavoidable **"SN Utils started debugging this browser"** banner. One-shot screenshots detach immediately, so the banner appears briefly. Network and console captures remain attached until their matching `stop_*` command runs.
+While the debugger is attached, Chrome displays an unavoidable **"SN Utils started debugging this browser"** banner. One-shot commands (screenshots, `get_page_metrics`, `get_load_timing`) detach immediately, so the banner appears briefly. Network, console and lifecycle captures remain attached until their matching `stop_*` command runs.
 
 Always stop streaming captures when finished. Use `debugger_detach` if a previous session left the banner open.
 
@@ -6524,7 +6628,8 @@ Always stop streaming captures when finished. Use `debugger_detach` if a previou
 
 - Debugger commands act on the browser tab selected by the local Agent API caller. Explicit tab IDs and URL patterns can target other tabs supported by the Debug edition, so only use ScriptSync with agents and tools you trust.
 - ScriptSync's Agent API remains local on `127.0.0.1` and requires its per-session token.
-- Network capture can include request and response headers, submitted data, response bodies, tokens, and other instance data. Review captured output before sharing it.
+- A full network capture can include request and response headers, submitted data, response bodies, tokens, and other instance data. Review captured output before sharing it, and use `metadataOnly` when timing is all you need.
+- Addresses of pages and requests are part of every result, including the performance commands. They can contain table names, record ids and query conditions.
 - Only one debugger can control a tab at a time; Chrome DevTools and SN Utils cannot both attach simultaneously.
 
 See [AI Agent Support](https://snutils.com/docs/guide/scriptsync/ai-agent-support) for the full Agent API command reference and security model.
@@ -8041,6 +8146,7 @@ Many options can be configured in `/manage` under **Settings**, including activa
 | `/diff1` | Send the current record's XML to the left side of the SN Utils diff viewer. First step in comparing two records. |
 | `/diff2` | Send the current record's XML to the right side of the SN Utils diff viewer. Opens the diff tab showing a side-by-side comparison with the record previously loaded via `/diff1`. |
 | `/diffenv instance` | Compare the current record's XML with the same record on a different instance. For example `/diffenv dev` fetches the record from the dev instance and shows a side-by-side diff. You must be logged into both instances. |
+| `/upgradediff` | Open the [Simplified Layout Diff](https://snutils.com/docs/guide/lists-forms-ui/version-tools#simplified-layout-diff) for the current Upgrade Details, Version, Customer Update, or layout record, or on a version Compare page. Shows the added, removed, moved, and modified items of a form layout, form section, list layout, related list, or choice list side by side instead of XML. |
 | `/link` Pro | Copy a rich hyperlink to the clipboard for the current saved record or filtered list. Rich-text destinations receive the hyperlink; plain-text destinations receive its label and short canonical URL. On any other page (a dashboard, portal page, or admin console) it copies the page URL labelled by the browser tab title. |
 | `/copycells` | Copy the values of currently selected cells in a list view to the clipboard. Use `/copycells -s` to copy sys_ids instead of display values. Use the native list cell selection before running the command. |
 | `/copycolumn` | Copy all values from the currently selected column in a list view to the clipboard. Use `/copycolumn -s` to copy sys_ids. Useful for extracting a column of data for use in spreadsheets or scripts. |
@@ -9934,6 +10040,8 @@ Compare two records:
 The diff always uses the record shown on screen: when a Workspace or Next Experience page keeps an earlier form around after you navigate, the record is taken from the page address instead. Results go to the diff tab that `/diff1` opened, so older diff tabs are left alone.
 
 In the diff tab, switch between **Side by Side** and **Inline**, and turn on **Wrap lines** to keep long script lines in view instead of scrolling sideways. The wrap choice is remembered.
+
+When both records are a form layout, form section, list layout, related list, or choice list, the diff tab opens as a [Simplified Layout Diff](https://snutils.com/docs/guide/lists-forms-ui/version-tools#simplified-layout-diff): a table of the added, removed, moved, and modified items instead of XML. Run `/upgradediff` on an Upgrade Details, Version, or Customer Update record to compare its versions that way.
 
 **Cross-instance comparison:** Use `/diffenv <instancename>` to compare the same record across instances (must be logged into both). Running `/diffenv` without an argument shows the same instance picker as `/env`, letting you pick the target instance from a list.
 

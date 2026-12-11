@@ -1,18 +1,18 @@
 ---
 title: "Version Tools"
-description: "Review version history with /versions, compare scripts, sort changed fields first, and see the percentage changed per field."
+description: "Review version history with /versions, compare scripts, compare form and list layouts side by side, sort changed fields first, and see the percentage changed per field."
 source: "https://snutils.com/docs/guide/lists-forms-ui/version-tools"
 section: "guide"
-last_updated: "November 12, 2026"
+last_updated: "December 10, 2026"
 ---
 
 # Version Tools
 
-> Review version history with /versions, compare scripts, sort changed fields first, and see the percentage changed per field.
+> Review version history with /versions, compare scripts, compare form and list layouts side by side, sort changed fields first, and see the percentage changed per field.
 
 Version Tools help you find an earlier version of a ServiceNow record and understand what changed. Open version history from a form, compare a script in the full-screen editor, or review fields on a ServiceNow Compare page.
 
-Version history and the editor's version comparison are available in Free. The Compare page layout, changed-field sorting, and field-level change percentages are available with Pro and during an active trial.
+Version history, the editor's version comparison, and the Simplified Layout Diff are available in Free. The Compare page layout, changed-field sorting, and field-level change percentages are available with Pro and during an active trial.
 
 ## Open Version History
 
@@ -33,6 +33,29 @@ SN Utils adds this link in your browser. It does not create a ServiceNow UI Acti
 
 Selecting a version opens a comparison; it does not save that version back to the record.
 
+## Simplified Layout Diff
+
+ServiceNow saves a form layout, form section, list layout, related list, or choice list as one block of XML. Its own comparison therefore shows two long XML values for these records, and you have to find the difference yourself. The Simplified Layout Diff reads both versions and puts the items side by side: which fields, columns, related lists, or choices were added, removed, moved, or modified, each with its position.
+
+### Open It
+
+- **Upgrade Details**: on a skipped form layout, form section, list layout, related list, or choice list, click **[SN Utils] Simplified Layout Diff** in the form header. It compares your current version with the incoming upgrade. When the incoming version is the only one saved on the instance, the button tells you so, as there is nothing to compare it with.
+- **Compare to Current and other version Compare pages**: the same button sits beside **Revert to Selected Version**. It compares the versions the page shows, in the same left and right order.
+- **A Version, Customer Update, or layout record**: run `/upgradediff`.
+- **`/diff1` and `/diff2`, and Compare in the Activity Feed**: when both sides are a layout or choice list, the Diff Viewer opens in the simplified view on its own.
+
+### Read the Comparison
+
+- The **Status** column marks each item as **Added**, **Removed**, **Moved** (with the position it came from or went to), **Modified** (with the changed attributes), or **Unchanged**. The counts above the table give the totals.
+- **Changes only** hides the unchanged items.
+- **Original version** and **Modified version** let you choose any two saved versions of the record, for example the base system version beside an earlier update set.
+- **Copy summary** copies the changes as a Markdown table, ready to paste into the comment or work notes of the upgrade record.
+- **Raw XML** switches to the normal text comparison of the two XML values, and **Simplified Layout** switches back.
+
+Choice lists are grouped per language.
+
+The Simplified Layout Diff only reads versions with your own session. It does not revert, merge, or resolve anything: use ServiceNow's own actions on the Upgrade Details or Compare page for that.
+
 ## Changed Fields First Pro
 
 On ServiceNow Compare pages, Pro puts changed fields at the top so you can review them without scrolling through unchanged values. A compact toolbar, readable field labels, and subtle highlighting help you scan the comparison.
@@ -51,4 +74,4 @@ The percentage aligns unchanged characters and measures the changed content rela
 
 - [Script Editing & Recovery](https://snutils.com/docs/guide/lists-forms-ui/script-editing): recover unsaved edits, use the full-screen editor, and look up properties and messages.
 - [Forms](https://snutils.com/docs/guide/lists-forms-ui/forms): form shortcuts and navigation.
-- [Slash Command Cheat Sheet](https://snutils.com/docs/guide/slash-commands/cheatsheet#data-and-record-commands): `/versions`, `/diff1`, `/diff2`, and `/diffenv`.
+- [Slash Command Cheat Sheet](https://snutils.com/docs/guide/slash-commands/cheatsheet#data-and-record-commands): `/versions`, `/diff1`, `/diff2`, `/diffenv`, and `/upgradediff`.
