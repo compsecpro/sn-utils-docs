@@ -3,7 +3,7 @@ title: "What's New in Version 10"
 description: "Version 10 introduces SN Utils Pro, the Manage page, Sidekick tools, AI Command Builder, cloud sync, and more."
 source: "https://snutils.com/docs/getting-started/whats-new"
 section: "getting-started"
-last_updated: "August 1, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # What's New in Version 10
@@ -46,7 +46,7 @@ Sidekick is a floating Picture-in-Picture debugging suite that stays visible alo
 
 | Tool | What It Does |
 |---|---|
-| [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) | Real-time system log monitoring |
+| [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) | Trace transactions and flow executions |
 | [Client State](https://snutils.com/docs/guide/sidekick/client-state) | Next Experience state inspection and UI Builder page state editing |
 | [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) | User, roles, and session details |
 | [URL Doctor](https://snutils.com/docs/guide/sidekick/url-doctor) | URL parameter management |

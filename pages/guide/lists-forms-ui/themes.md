@@ -3,14 +3,14 @@ title: "Themes & Theme Studio"
 description: "Choose a palette for SN Utils, give an instance its own theme, and build custom palettes in Theme Studio."
 source: "https://snutils.com/docs/guide/lists-forms-ui/themes"
 section: "guide"
-last_updated: "November 17, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Themes & Theme Studio
 
 > Choose a palette for SN Utils, give an instance its own theme, and build custom palettes in Theme Studio.
 
-Themes change the colors of SN Utils itself: the extension pages (Settings, Code Search, the popup) and the tools SN Utils adds inside ServiceNow (slash commands, snippets, record and table panels, the field editor, the Update Set Manager, the related list query editor, Personalize List Columns, the paste pill, Sidekick and dialogs). ServiceNow's own interface is never restyled. The Diff Viewer and the Code Editor keep their editor colors, so code stays readable, and open in the light or dark mode of the theme you chose for extension pages.
+Themes change the colors of SN Utils itself: the extension pages (Settings, Code Search, the popup) and the tools SN Utils adds inside ServiceNow (slash commands, snippets, record and table panels, the field editor, the Update Set Manager, the related list query editor, Personalize List Columns, the paste pill, Sidekick and dialogs). ServiceNow's own interface is never restyled. The Diff Viewer and the Code Editor keep their editor colors, so code stays readable, and initially open in the light or dark mode of the theme you chose for extension pages. Once you use the Code Editor's light/dark toggle, new scripts remember that choice in the same browser profile. This preference applies only to the Code Editor.
 
 Open **Settings → Themes** in the extension to get started.
 

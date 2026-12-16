@@ -3,7 +3,7 @@ title: "Form Analyzer"
 description: "Analyze UI policies, client scripts, business rules, ACLs, data policies, and UI actions for the current form — plus monitor field changes in real-time."
 source: "https://snutils.com/docs/guide/sidekick/form-analyzer"
 section: "guide"
-last_updated: "November 17, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Form Analyzer
@@ -96,6 +96,6 @@ This helps you identify recently changed configurations that might be causing un
 ## Related
 
 - [Sidekick Overview](https://snutils.com/docs/guide/sidekick/sidekick) — All Sidekick tools
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 - [Client State Viewer](https://snutils.com/docs/guide/sidekick/client-state) — Next Experience state inspection
 - [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) — User, roles, and session details

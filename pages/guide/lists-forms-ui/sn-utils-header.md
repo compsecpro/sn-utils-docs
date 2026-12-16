@@ -3,7 +3,7 @@ title: "SN Utils Header and Picker Pill"
 description: "Your instance, scope, update set and a Tools menu at the top of Lux, portals and popped-out forms and lists, Tools in the Next Experience header, or a compact pill with the scope and update set. Chosen per instance from the popup or with /htt. The Lux pill is free; the header is Pro."
 source: "https://snutils.com/docs/guide/lists-forms-ui/sn-utils-header"
 section: "guide"
-last_updated: "December 7, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # SN Utils Header and Picker Pill
@@ -24,11 +24,13 @@ Where ServiceNow hides your application scope and update set, or shows no header
 
 Open the SN Utils popup on a ServiceNow page. Its top bar shows the choice for the current instance:
 
-- **Header** shows the SN Utils header on this instance.
+- **Header** shows the SN Utils header and restores scope and update set pickers hidden on this instance.
 - **Pill** shows the compact pill instead. It is offered where a pill exists: in the Lux shell, and on popped-out forms and lists.
 - **Off** hides both on this instance, also after a reload.
 
 You can also type `/htt` to switch the header on or off for the instance you are on. The choice is remembered per instance, so you can keep the header on in development and leave production quiet.
+
+Turning the header on with `/htt`, the popup or the pill's bar icon also restores pickers hidden on this instance. You only need one action. If **Header Pickers** is turned off globally in settings, that setting still applies.
 
 ## What the Header Shows
 

@@ -3,7 +3,7 @@ title: "Form Enhancements"
 description: "ServiceNow form shortcuts and navigation, with guides to pasting files, attachment previews, record inspection, and script editing."
 source: "https://snutils.com/docs/guide/lists-forms-ui/forms"
 section: "guide"
-last_updated: "November 24, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Form Enhancements
@@ -24,6 +24,12 @@ Use SN Utils to navigate, inspect, and edit ServiceNow forms. Start with the eve
 > **Default**
 >
 > When CTRL is mentioned in shortcuts, use CMD on Mac.
+
+## Record Tab Titles
+
+Open `/manage` and turn on **Settings → Enduser Preferences → Record Tab Titles**. Reload open ServiceNow tabs. A saved classic form with both fields available shows a title such as `CHG0034567 - Update network infrastructure`. This also works when the classic form opens inside Next Experience or Lux.
+
+The title reflects the form when it loads. Save and reload to see an edited short description. The setting is off by default because descriptions can appear in browser history and screen shares.
 
 ## Build List Filter from Form
 

@@ -3,7 +3,7 @@ title: "Version Tools"
 description: "Review version history with /versions, compare scripts, compare form and list layouts side by side, sort changed fields first, and see the percentage changed per field."
 source: "https://snutils.com/docs/guide/lists-forms-ui/version-tools"
 section: "guide"
-last_updated: "December 10, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Version Tools
@@ -39,22 +39,28 @@ ServiceNow saves a form layout, form section, list layout, related list, or choi
 
 ### Open It
 
-- **Upgrade Details**: on a skipped form layout, form section, list layout, related list, or choice list, click **[SN Utils] Simplified Layout Diff** in the form header. It compares your current version with the incoming upgrade. When the incoming version is the only one saved on the instance, the button tells you so, as there is nothing to compare it with.
+- **Upgrade Details**: on a skipped form layout, form section, list layout, related list, or choice list, click **[SN Utils] Simplified Layout Diff** in the form header. It compares your current version with the incoming upgrade. For a Store app with only the incoming version saved, see **Current (Live)** below.
 - **Compare to Current and other version Compare pages**: the same button sits beside **Revert to Selected Version**. It compares the versions the page shows, in the same left and right order.
 - **A Version, Customer Update, or layout record**: run `/upgradediff`.
 - **`/diff1` and `/diff2`, and Compare in the Activity Feed**: when both sides are a layout or choice list, the Diff Viewer opens in the simplified view on its own.
+
+### Current (Live)
+
+Some Store app upgrades save only the incoming version. When the live record is readable, SN Utils shows **Current (Live)** on the left and **Incoming Upgrade** on the right. This works for form sections, forms, lists, related lists and choice lists.
+
+**Current (Live)** reflects the instance when you open the comparison. It can include changes made since the upgrade. If the live record cannot be read, SN Utils reports that the comparison is unavailable.
 
 ### Read the Comparison
 
 - The **Status** column marks each item as **Added**, **Removed**, **Moved** (with the position it came from or went to), **Modified** (with the changed attributes), or **Unchanged**. The counts above the table give the totals.
 - **Changes only** hides the unchanged items.
-- **Original version** and **Modified version** let you choose any two saved versions of the record, for example the base system version beside an earlier update set.
+- **Original version** and **Modified version** let you choose from the available versions, for example the base system version beside an earlier update set.
 - **Copy summary** copies the changes as a Markdown table, ready to paste into the comment or work notes of the upgrade record.
 - **Raw XML** switches to the normal text comparison of the two XML values, and **Simplified Layout** switches back.
 
 Choice lists are grouped per language.
 
-The Simplified Layout Diff only reads versions with your own session. It does not revert, merge, or resolve anything: use ServiceNow's own actions on the Upgrade Details or Compare page for that.
+Simplified Layout Diff reads saved versions and live records using your ServiceNow session. To revert, merge or resolve a change, use ServiceNow’s own actions on Upgrade Details or Compare.
 
 ## Changed Fields First Pro
 

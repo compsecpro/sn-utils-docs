@@ -3,7 +3,7 @@ title: "Update Set Manager"
 description: "Browse, switch, create, complete and re-parent update sets across every application scope from one dialog without leaving the page, and move captured updates out of the wrong set. Browsing and switching are free, create/bulk/parent/complete/preview/rename/move and Recent activity are Pro."
 source: "https://snutils.com/docs/guide/lists-forms-ui/update-set-manager"
 section: "guide"
-last_updated: "December 3, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Update Set Manager
@@ -57,20 +57,46 @@ Pick **Recent activity** in the scope control to list the update sets where chan
 
 When a set lives in another scope, the detail pane offers **Switch scope and make current**. It moves your session into the set's scope and then makes the set current, in that order, because entering a scope loads that scope's last-used update set. Both pickers are read back afterwards; if the session did not land on exactly that scope and set, the dialog says so instead of assuming it worked.
 
+## Create a scoped sibling
+
+A single story can require changes in Global and Employee Center. Use **Create scoped sibling…** to keep both update sets in the same batch. This action is available with Pro or an active trial.
+
+1. Open `/usm` and select the update set you want to work from. Choose a set other than Default.
+2. Open the **…** menu in the detail pane and choose **Create scoped sibling…**.
+3. Check **Application scope** and **Parent update set**. The dialog suggests a different recent scope when one is available. If the selected set already has a parent, the new set shares that parent. Otherwise, the selected set becomes the parent.
+4. Review the copied description and generated name. Leave **Make this my current update set** selected to start capturing changes in the new scope, then click **Create update set**.
+
+For example, choose **Employee Center** and use `{number} - {description} - {scope:abbr}`. The resulting name is `STRY0012345 - Laptop requests - EC`. Changing the scope updates the initials in the preview.
+
+A sibling takes its description from the selected set. If its name contains a recognizable task number, the helper fills `{number}` and `{task}` from that name. An unrelated record open in the background does not supply these values. Without a template, the helper appends the scope abbreviation to the source name.
+
 ## Create with a naming template
 
-Creating a set happens right in the dialog, with no jump to the form view. The create form carries an optional **Naming helper** that builds the name from a template, so every set follows your team's convention:
+Choose **New update set** to create a set from scratch. Choose **Parent update set** to include it in a batch or leave **None** selected. The picker looks for in-progress, non-Default sets across scopes, independently of the manager's **Mine**, search and scope filters.
+
+Expand **Naming helper** to follow your team's naming convention. Try this template.
 
 ```
-{initials} {date:YYYYMMDD} {task} {description} {scope}
+{initials} {date:YYYYMMDD} {task} {description} {scope:abbr}
 ```
 
-- **Built-ins fill themselves in:** `{date:YYYYMMDD}` (any arrangement of YYYY, MM and DD with `.`, `/`, `-` or `_` separators), `{scope}` (the technical name of the scope you are creating in, following the scope picker live) and `{username}` (your login name).
-- **Every other placeholder becomes an input field.** Write `{task}`, `{release}`, `{sprint}` or anything else and a matching field appears below the template. `{number}` and `{description}` pre-fill from the record form you have open, in Classic and in Workspace.
-- **Defaults travel in the template:** `{version:v1}` pre-fills its field with `v1` until you type something else.
-- **Empty values clean up.** A blank placeholder collapses, and only genuinely stranded separators go with it: doubled ones fold to one (`{task} - {release} - {description}` with no release renders `STRY0012345 - Case changes`, not `... - - ...`), and one left hanging at the start or end of the name is dropped. Separators next to your own words always stay.
+For this example the technical name of the Employee Center scope is `sn_ex_sp`.
 
-Placeholders render as chips you can click, type (autocomplete opens after `{`), or drag to reorder. The template and your developer initials are remembered for the next set; task-specific values deliberately start blank so the previous story never leaks into a new name. A live preview shows the finished name, and a counter warns when it passes the length ServiceNow stores. Typing your own name always wins over the template; **Use generated name** brings the template output back.
+| Scope placeholder | Example for Employee Center |
+|---|---|
+| `{scope}` | `sn_ex_sp` (technical name) |
+| `{scope:name}` | `Employee Center` (display name) |
+| `{scope:abbr}` | `EC` (initials) |
+| `{scope:upper}` | `SN_EX_SP` |
+| `{scope:lower}` | `sn_ex_sp` |
+
+For a one-word scope, the abbreviation normally uses its first three letters. For example, Global becomes `GLO`. Short uppercase names such as ITSM stay intact.
+
+- **Automatic values.** `{username}` uses your login name when available. `{date:YYYYMMDD}` accepts YYYY, MM and DD in your preferred order, with optional dots, slashes, dashes or underscores.
+- **Record details.** When you create a set from scratch, `{number}` and `{description}` can use the number and short description from the open Classic or Workspace form.
+- **Custom inputs.** Add `{task}`, `{release}`, `{sprint}` or your own placeholder. A default such as `{version:v1}` fills the field with `v1` until you change it. Empty fields drop unused separators from the name.
+
+Click a placeholder, type `{` for suggestions or drag chips to reorder them. The helper remembers the template and your initials. It clears task-specific inputs between sets. Review the preview and length warning before creating the set. If you type a name yourself, choose **Use generated name** to resume automatic naming.
 
 ## Preview captured updates
 
@@ -102,7 +128,8 @@ The destination list only offers in-progress sets **in the same application scop
 | Open the update set record | ✓ | ✓ |
 | See child update sets under a parent | ✓ | ✓ |
 | Create a set in place (no form-view redirect) |  | ✓ |
-| Naming templates with placeholders for new sets |  | ✓ |
+| Naming templates with scope abbreviations |  | ✓ |
+| Choose a parent during creation or create a scoped sibling |  | ✓ |
 | Rename or re-describe a set |  | ✓ |
 | Bulk select across scopes |  | ✓ |
 | Add sets to a parent update set |  | ✓ |
@@ -114,7 +141,7 @@ The destination list only offers in-progress sets **in the same application scop
 
 ## Cross-scope actions
 
-When a Pro action needs another application scope, the manager switches for you, does the work, and puts your original scope and update set back afterwards. Nothing reloads the page on its own.
+When a Pro action needs another application scope, the manager switches for you and restores your original scope and update set afterwards. If you choose to make a new set current, you stay in its scope. The page stays open.
 
 ## Make an update set current from its form
 

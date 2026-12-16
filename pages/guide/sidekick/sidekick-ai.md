@@ -3,7 +3,7 @@ title: "Sidekick AI"
 description: "An AI assistant built into Sidekick that understands your current ServiceNow page context and helps with scripting, debugging, and platform questions."
 source: "https://snutils.com/docs/guide/sidekick/sidekick-ai"
 section: "guide"
-last_updated: "October 15, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Sidekick AI
@@ -141,6 +141,6 @@ Sidekick AI is a starting point. Planned improvements include:
 
 - [Sidekick Overview](https://snutils.com/docs/guide/sidekick/sidekick) — All Sidekick tools
 - [Form Analyzer](https://snutils.com/docs/guide/sidekick/form-analyzer) — Analyze form entities and monitor field changes
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 - [AI Agent Support](https://snutils.com/docs/guide/scriptsync/ai-agent-support) — Use AI coding assistants with sn-scriptsync
 - [AI Integration & Data Handling](https://snutils.com/docs/features/ai-data-handling) — Integration design and sample payloads for security reviews

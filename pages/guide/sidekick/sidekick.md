@@ -3,7 +3,7 @@ title: "Sidekick"
 description: "A suite of debugging tools that float alongside your ServiceNow instance in a Picture-in-Picture window."
 source: "https://snutils.com/docs/guide/sidekick/sidekick"
 section: "guide"
-last_updated: "October 16, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Sidekick
@@ -14,7 +14,7 @@ last_updated: "October 16, 2026"
 >
 > **Pro Feature** — Sidekick requires an SN Utils Pro subscription. [Compare plans →](https://snutils.com/docs/getting-started/community-vs-pro)
 
-Sidekick is a floating debugging suite that opens in a separate window next to your ServiceNow instance. It gives you instant access to system logs, client state, session details, URL parameters, and UI Builder page state — without leaving your current page.
+Sidekick is a floating debugging suite that opens in a separate window next to your ServiceNow instance. Inspect System logs, Flow logs, client state, session details, URL parameters and UI Builder page state without leaving your current page.
 
 ## How It Works
 
@@ -62,7 +62,7 @@ Sidekick includes specialized debugging tools and an AI assistant, each focused 
 
 ### [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer)
 
-Monitor system logs in real-time without opening a separate browser tab. Filter by source, level, and message content.
+Click a TXId in System logs or choose **Trace** beside a flow name to follow one execution. Run `/sklog` from a transaction, flow context or flow log form to open the matching entries.
 
 ### [Client State Viewer](https://snutils.com/docs/guide/sidekick/client-state)
 
@@ -96,7 +96,7 @@ An AI assistant that understands your current page context. Ask questions about 
 
 ## Related
 
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 - [Client State Viewer](https://snutils.com/docs/guide/sidekick/client-state) — Next Experience state inspection
 - [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) — User, roles, and session details
 - [URL Doctor](https://snutils.com/docs/guide/sidekick/url-doctor) — URL parameter management

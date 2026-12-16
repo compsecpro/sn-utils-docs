@@ -3,7 +3,7 @@ title: "Related Lists"
 description: "Discover all related lists for the current record, see record counts, and find hidden relationships that aren't on the form."
 source: "https://snutils.com/docs/guide/sidekick/related-lists"
 section: "guide"
-last_updated: "November 17, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Related Lists
@@ -82,4 +82,4 @@ Counts are fetched using GraphQL `_rowCount` queries in batches of 40 for perfor
 
 - [Sidekick Overview](https://snutils.com/docs/guide/sidekick/sidekick) — All Sidekick tools
 - [Form Analyzer](https://snutils.com/docs/guide/sidekick/form-analyzer) — Analyze UI policies, client scripts, and business rules
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs

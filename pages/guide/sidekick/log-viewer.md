@@ -1,98 +1,69 @@
 ---
 title: "Log Viewer"
-description: "Monitor ServiceNow system logs in real-time from a floating Sidekick window."
+description: "Trace a ServiceNow transaction by TXId or follow a single flow execution in Sidekick. Search and filter System logs and Flow logs with /sklog."
 source: "https://snutils.com/docs/guide/sidekick/log-viewer"
 section: "guide"
-last_updated: "May 9, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Log Viewer
 
-> Monitor ServiceNow system logs in real-time from a floating Sidekick window.
+> Trace a ServiceNow transaction by TXId or follow a single flow execution in Sidekick. Search and filter System logs and Flow logs with /sklog.
 
 > **Note**
 >
-> **Pro Feature** — Log Viewer is part of the Sidekick debugging suite and requires an SN Utils Pro subscription.
+> **Pro and trial.** Log Viewer uses your current ServiceNow session. You need read access to the logs you want to view.
 
-The Log Viewer shows system log entries in real-time, right next to your ServiceNow instance. No need to open `syslog_list.do` in another tab — logs stream live into the Sidekick window as they happen.
+Use `/sklog` or choose **Log Viewer** on [Sidekick Home](https://snutils.com/docs/guide/sidekick/sidekick). The floating window checks for new entries every three seconds, with the newest entries at the top. You can keep it open while you reproduce an issue.
 
-## Opening the Log Viewer
+## Trace a transaction
 
-Use the slash command `/sklog` or open Sidekick and select the **Log Viewer** tab.
+Suppose a catalog request fails. Search for `error` in **System logs** and press **Enter**. You might see errors from several requests, even in the same second.
 
-## How It Works
+1. Find the failed request and click its TXId, for example `tx:a1b2c3d4e5f6`. The viewer keeps only entries from that transaction that match your other filters.
+2. Clear the search text and press **Enter** to include earlier steps that did not mention the error. Widen **Range** if the request started earlier.
+3. Click the highlighted TXId again to remove the transaction filter.
 
-Once open, the Log Viewer polls your instance for new log entries and displays them in a scrollable, filterable list. Each entry shows:
+You can also paste a 12-character TXId or a 32-character transaction `sys_id` into **TXId**. The viewer uses the first 12 hexadecimal characters to match System logs. Entries without a TXId have no transaction button.
 
-- **Timestamp** — When the log was created
-- **Source** — The script or component that generated the log
-- **Level** — Info, warning, error, or debug
-- **Message** — The log content
+## Follow one flow execution
 
-New entries appear at the top (newest first) and the list auto-scrolls to show the latest entry unless you've scrolled up to review older logs.
+Select **Flow logs** under **Source**. Search by message, flow name or action, then click **Trace** beside a flow name. This isolates one execution, even if several runs share the same name. The linked name opens the flow context in ServiceNow.
 
-## Filtering Logs
+In this example, the manager was missing. Read from the bottom up to see how the flow found a fallback approver and continued.
 
-The Log Viewer includes filters to help you focus on relevant entries:
+Tracing a flow automatically selects **All** so you can see older steps. Click **Filtered** to remove the context filter and restore your previous range. Clearing the context ID and pressing **Enter** or switching to **System logs** also restores that range. If you choose a range yourself while tracing, that choice is remembered.
 
-### By Time Range
+## Start from a ServiceNow record
 
-A *Range* row above the level chips lets you scope how far back the viewer fetches:
+On a saved flow context, flow log or transaction form, click **[SN Utils] Trace in Sidekick** or run `/sklog`. A flow log uses its **Context** reference. A transaction uses its TXId. If the context is unavailable, you can enter the ID yourself.
 
-- **5m** *(default)* — last five minutes. Keeps the initial load and live searches snappy on busy instances with thousands of log rows per minute.
-- **1h** — last hour.
-- **Today** — since the start of today (instance time).
-- **All** — full log history. Useful for tracking down something older, but slower on busy instances.
+When Sidekick shows **Page changed**, click **refresh** in the banner to pick up the new record. The viewer updates in the same window.
 
-The active range applies to the initial load, the *Refresh* button, the *Open in Platform* link, and any search you run with the filter box. Live polling for new entries is unaffected — new logs always stream in regardless of range. Your choice persists across opens; if a search comes back empty, the empty state offers a one-click *Search all logs* link to widen the range without re-typing the filter.
+## Slash command examples
 
-### By Level
+| Command | What it opens |
+|---|---|
+| `/sklog` | Use the current record when recognized. |
+| `/sklog system error` | Search System logs for `error`, even from a flow form. |
+| `/sklog a1b2c3d4e5f6` | Follow a transaction by its 12-character TXId. |
+| `/sklog tx a1b2c3d4e5f6 approval` | Search that transaction for `approval`. The `tx` prefix also accepts a full transaction `sys_id`. |
+| `/sklog flow approval` | Search Flow logs for `approval` across executions. |
+| `/sklog flow c0d486360b7a41008f2d109fd63a7ea9` | Follow one flow context. |
+| `/sklog ctx c0d486360b7a41008f2d109fd63a7ea9 approval` | Search within that flow execution. |
 
-A row of toggle pills under the toolbar — *fatal · error · warning · info · debug · trace* — lets you scope the view to one or more levels at any time. Inactive levels are dimmed; active levels are full colour:
+A 32-character ID on its own normally searches log text. On a flow page or while viewing Flow logs, it selects a flow context. On a transaction form it can identify a transaction. Use `tx` or `ctx` to make your intent explicit.
 
-- **Click a level** to show only that level. Click another to add it as well (e.g. fatal + error).
-- **Click an active level again** to remove it from the filter.
-- **Click *Clear*** to go back to all levels.
-- **The level pill on each row is also a shortcut** — clicking the `error` pill on any log entry adds error to the filter, just like clicking it in the toggle row above.
+## Refine the results
 
-The level filter is applied server-side (`levelIN…`), so refreshes, the 3-second polling loop and the *Open in Platform* button all carry it through — useful for filtering to a rare level like `fatal` that wouldn't be in the in-memory buffer of recent entries.
-
-### By Message or Source
-
-Use the search field to filter log entries containing specific text in either the message or the source. Useful for finding logs related to a particular record, script, or error message. The match is highlighted in the result list.
-
-You can also click any sys_id in a log message to search for that record. When a log entry contains both a table name and a sys_id, it becomes a direct link to that record.
-
-## Use Cases
-
-### Debugging a Business Rule
-
-1. Open Log Viewer with `/sklog`
-2. Trigger the business rule by saving a record
-3. Watch the log entries appear in real-time
-4. Filter by source to isolate your business rule's output
-
-### Monitoring Script Includes
-
-1. Add `gs.info()` or `gs.debug()` statements to your script
-2. Open Log Viewer
-3. Execute the code path
-4. See the output immediately without switching tabs
-
-### Tracking Down Errors
-
-1. Open Log Viewer with `/sklog`
-2. Click `error` (and optionally `fatal`) in the level toggle row under the toolbar
-3. Reproduce the issue in your instance — only matching entries stream in
-4. Click *Clear* in the toggle row to go back to all levels when done
-
-## Tips
-
-- **Pause auto-scroll** — Scroll up in the log list to pause auto-scroll. Click the "Jump to latest" button to resume.
-- **Copy entries** — Click on a log entry to copy its details to your clipboard.
-- **Clear the view** — Use the clear button to reset the log view without affecting actual system logs.
+- **Range** starts at **5m**. Choose **1h**, **Today** or **All** to look further back. **Today** starts at midnight in instance time. If the selected range returns no results, click **Search all logs** to widen it without retyping the filter. **All** can be slower on busy instances.
+- Under **Levels**, choose one or more severities. Click a level on a row to toggle it, or use **Clear** beside the levels to show all severities. Flow logs offer error, warning, info and debug. System logs also offer fatal and trace.
+- **Search** matches messages and sources in System logs, or messages, flow names and actions in Flow logs. Press **Enter** or use **Refresh** to apply your changes.
+- **Open in Platform** opens the corresponding ServiceNow list with the same filters. Click a linked record ID in a message to open that record when the table is known, or search for the ID otherwise.
+- **Pause** stops polling while you inspect results. Selecting text also pauses updates while you copy it.
+- **Clear logs** clears the viewer and its search filters. It leaves the records in ServiceNow untouched.
 
 ## Related
 
-- [Sidekick Overview](https://snutils.com/docs/guide/sidekick/sidekick) — All five debugging tools
-- [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) — Check your current session context
+- [Sidekick overview](https://snutils.com/docs/guide/sidekick/sidekick)
+- [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector)

@@ -224,9 +224,9 @@
       "title": "What's New in Version 10",
       "description": "Version 10 introduces SN Utils Pro, the Manage page, Sidekick tools, AI Command Builder, cloud sync, and more.",
       "section": "getting-started",
-      "last_updated": "August 1, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/getting-started/whats-new.md",
-      "chars": 6428
+      "chars": 6438
     },
     {
       "url": "https://snutils.com/docs/guide/csdm/csdm-lens",
@@ -305,9 +305,9 @@
       "title": "Extension Guide",
       "description": "A comprehensive guide to every feature in the SN Utils browser extension — from navigation enhancements to advanced debugging tools.",
       "section": "guide",
-      "last_updated": "November 17, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/guide.md",
-      "chars": 5182
+      "chars": 5173
     },
     {
       "url": "https://snutils.com/docs/guide/keyboard-shortcuts",
@@ -350,9 +350,9 @@
       "title": "Form Enhancements",
       "description": "ServiceNow form shortcuts and navigation, with guides to pasting files, attachment previews, record inspection, and script editing.",
       "section": "guide",
-      "last_updated": "November 24, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/lists-forms-ui/forms.md",
-      "chars": 3832
+      "chars": 4354
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/list-columns",
@@ -467,9 +467,9 @@
       "title": "SN Utils Header and Picker Pill",
       "description": "Your instance, scope, update set and a Tools menu at the top of Lux, portals and popped-out forms and lists, Tools in the Next Experience header, or a compact pill with the scope and update set. Chosen per instance from the popup or with /htt. The Lux pill is free; the header is Pro.",
       "section": "guide",
-      "last_updated": "December 7, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/lists-forms-ui/sn-utils-header.md",
-      "chars": 6553
+      "chars": 6831
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/tab-markers",
@@ -485,36 +485,36 @@
       "title": "Technical Names",
       "description": "Inline field technical names with a per-field-type popover that surfaces dictionary actions, copy helpers, type-aware previews, and Pro-only intelligence on ServiceNow lists and forms.",
       "section": "guide",
-      "last_updated": "November 23, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/lists-forms-ui/technical-names.md",
-      "chars": 18488
+      "chars": 18591
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/themes",
       "title": "Themes & Theme Studio",
       "description": "Choose a palette for SN Utils, give an instance its own theme, and build custom palettes in Theme Studio.",
       "section": "guide",
-      "last_updated": "November 17, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/lists-forms-ui/themes.md",
-      "chars": 10519
+      "chars": 10690
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/update-set-manager",
       "title": "Update Set Manager",
       "description": "Browse, switch, create, complete and re-parent update sets across every application scope from one dialog without leaving the page, and move captured updates out of the wrong set. Browsing and switching are free, create/bulk/parent/complete/preview/rename/move and Recent activity are Pro.",
       "section": "guide",
-      "last_updated": "December 3, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/lists-forms-ui/update-set-manager.md",
-      "chars": 11857
+      "chars": 13386
     },
     {
       "url": "https://snutils.com/docs/guide/lists-forms-ui/version-tools",
       "title": "Version Tools",
       "description": "Review version history with /versions, compare scripts, compare form and list layouts side by side, sort changed fields first, and see the percentage changed per field.",
       "section": "guide",
-      "last_updated": "December 10, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/lists-forms-ui/version-tools.md",
-      "chars": 6420
+      "chars": 6838
     },
     {
       "url": "https://snutils.com/docs/guide/scriptsync/ai-agent-support",
@@ -593,27 +593,27 @@
       "title": "Form Analyzer",
       "description": "Analyze UI policies, client scripts, business rules, ACLs, data policies, and UI actions for the current form — plus monitor field changes in real-time.",
       "section": "guide",
-      "last_updated": "November 17, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/sidekick/form-analyzer.md",
-      "chars": 5497
+      "chars": 5488
     },
     {
       "url": "https://snutils.com/docs/guide/sidekick/log-viewer",
       "title": "Log Viewer",
-      "description": "Monitor ServiceNow system logs in real-time from a floating Sidekick window.",
+      "description": "Trace a ServiceNow transaction by TXId or follow a single flow execution in Sidekick. Search and filter System logs and Flow logs with /sklog.",
       "section": "guide",
-      "last_updated": "May 9, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/sidekick/log-viewer.md",
-      "chars": 4728
+      "chars": 4985
     },
     {
       "url": "https://snutils.com/docs/guide/sidekick/related-lists",
       "title": "Related Lists",
       "description": "Discover all related lists for the current record, see record counts, and find hidden relationships that aren't on the form.",
       "section": "guide",
-      "last_updated": "November 17, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/sidekick/related-lists.md",
-      "chars": 4657
+      "chars": 4648
     },
     {
       "url": "https://snutils.com/docs/guide/sidekick/session-inspector",
@@ -629,18 +629,18 @@
       "title": "Sidekick AI",
       "description": "An AI assistant built into Sidekick that understands your current ServiceNow page context and helps with scripting, debugging, and platform questions.",
       "section": "guide",
-      "last_updated": "October 15, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/sidekick/sidekick-ai.md",
-      "chars": 7328
+      "chars": 7320
     },
     {
       "url": "https://snutils.com/docs/guide/sidekick/sidekick",
       "title": "Sidekick",
       "description": "A suite of debugging tools that float alongside your ServiceNow instance in a Picture-in-Picture window.",
       "section": "guide",
-      "last_updated": "October 16, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/sidekick/sidekick.md",
-      "chars": 5275
+      "chars": 5318
     },
     {
       "url": "https://snutils.com/docs/guide/sidekick/url-doctor",
@@ -656,9 +656,9 @@
       "title": "Cheat Sheet",
       "description": "SN Utils slash commands, keyboard shortcuts, dynamic time switches, and Free and Pro feature reference.",
       "section": "guide",
-      "last_updated": "December 10, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/slash-commands/cheatsheet.md",
-      "chars": 32545
+      "chars": 32848
     },
     {
       "url": "https://snutils.com/docs/guide/slash-commands/code-search-configuration",
@@ -701,9 +701,9 @@
       "title": "Slash Commands - Getting Started",
       "description": "Learn how to open and use SN Utils slash commands for fast ServiceNow navigation and table searches.",
       "section": "guide",
-      "last_updated": "October 16, 2026",
+      "last_updated": "December 15, 2026",
       "file": "pages/guide/slash-commands/getting-started.md",
-      "chars": 6168
+      "chars": 6232
     },
     {
       "url": "https://snutils.com/docs/guide/slash-commands/json-editing",

@@ -3141,7 +3141,7 @@ Sidekick is a floating Picture-in-Picture debugging suite that stays visible alo
 
 | Tool | What It Does |
 |---|---|
-| [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) | Real-time system log monitoring |
+| [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) | Trace transactions and flow executions |
 | [Client State](https://snutils.com/docs/guide/sidekick/client-state) | Next Experience state inspection and UI Builder page state editing |
 | [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) | User, roles, and session details |
 | [URL Doctor](https://snutils.com/docs/guide/sidekick/url-doctor) | URL parameter management |
@@ -3858,7 +3858,7 @@ Store, organize, and quickly insert reusable code snippets in any script field.
 A floating suite for inspecting logs, forms, client state, related records, and session details.
 
 - [Overview](https://snutils.com/docs/guide/sidekick/sidekick) — How Sidekick works and browser requirements
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 - [Client State Viewer](https://snutils.com/docs/guide/sidekick/client-state) — Next Experience state inspection and UI Builder page state editing
 - [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) — User, roles, groups, and update set
 - [URL Doctor](https://snutils.com/docs/guide/sidekick/url-doctor) — View and edit URL parameters
@@ -4217,6 +4217,12 @@ Use SN Utils to navigate, inspect, and edit ServiceNow forms. Start with the eve
 > **Default**
 >
 > When CTRL is mentioned in shortcuts, use CMD on Mac.
+
+## Record Tab Titles
+
+Open `/manage` and turn on **Settings → Enduser Preferences → Record Tab Titles**. Reload open ServiceNow tabs. A saved classic form with both fields available shows a title such as `CHG0034567 - Update network infrastructure`. This also works when the classic form opens inside Next Experience or Lux.
+
+The title reflects the form when it loads. Save and reload to see an edited short description. The setting is off by default because descriptions can appear in browser history and screen shares.
 
 ## Build List Filter from Form
 
@@ -5391,11 +5397,13 @@ Where ServiceNow hides your application scope and update set, or shows no header
 
 Open the SN Utils popup on a ServiceNow page. Its top bar shows the choice for the current instance:
 
-- **Header** shows the SN Utils header on this instance.
+- **Header** shows the SN Utils header and restores scope and update set pickers hidden on this instance.
 - **Pill** shows the compact pill instead. It is offered where a pill exists: in the Lux shell, and on popped-out forms and lists.
 - **Off** hides both on this instance, also after a reload.
 
 You can also type `/htt` to switch the header on or off for the instance you are on. The choice is remembered per instance, so you can keep the header on in development and leave production quiet.
+
+Turning the header on with `/htt`, the popup or the pill's bar icon also restores pickers hidden on this instance. You only need one action. If **Header Pickers** is turned off globally in settings, that setting still applies.
 
 ## What the Header Shows
 
@@ -5619,7 +5627,7 @@ You can turn the default pill off under **Manage → Settings → Developer Tool
 The table menu exposes these table-level actions:
 
 - **Copy table name** — copies `<table>`.
-- **Copy record** *(form pills)*: choose **Display value** to copy the record's display value as plain text, including when its display field is absent from the form. This action is available on Free. On saved records, Pro, Trial and Enterprise add **Link to form** for the record form alone and **Link with navigation** for the form with ServiceNow's header and navigation menus. Links use `number - short description` when available and paste as named hyperlinks in rich-text destinations.
+- **Copy record link** *(form pills)*: On a saved record, Pro, Trial and Enterprise users can click once to copy a named hyperlink. The first click copies a direct link to the form. Use the arrow to choose **Link with navigation** to include the ServiceNow header and menus, or **Link to form** to switch back. The browser remembers the last successfully copied link format per instance. Links use `number - short description` when available. Choose **Display value** for plain text without changing your link preference. On Free and on unsaved forms, **Copy display value** is the main action.
 - **Copy list link** *(Pro / Trial / Enterprise)*: copies a named clickable hyperlink that preserves the active encoded query. Plain-text destinations receive the label and URL. Run `/link` to copy the current form or list link without opening the menu.
 - **Show this record in list** *(form pills, saved records)* / **Open .list** *(everywhere else)* — on a form with a saved record the action opens `<table>_list.do?sysparm_query=sys_id=<sys_id>` so you land on a single-row list filtered to the record you're looking at, matching the same-named pill on the *Who edited this* panel. On new/unsaved records and related-list pills the action falls back to the unfiltered `<table>_list.do`.
 - **Open collection record** — opens the dictionary "collection" row (`sys_dictionary` where `name=<table>` and `element` is empty), the row that represents the table itself rather than any of its fields.
@@ -5699,7 +5707,7 @@ Technical Names is enabled by default. Toggle it from the slash popup with `/tn`
 
 > Choose a palette for SN Utils, give an instance its own theme, and build custom palettes in Theme Studio.
 
-Themes change the colors of SN Utils itself: the extension pages (Settings, Code Search, the popup) and the tools SN Utils adds inside ServiceNow (slash commands, snippets, record and table panels, the field editor, the Update Set Manager, the related list query editor, Personalize List Columns, the paste pill, Sidekick and dialogs). ServiceNow's own interface is never restyled. The Diff Viewer and the Code Editor keep their editor colors, so code stays readable, and open in the light or dark mode of the theme you chose for extension pages.
+Themes change the colors of SN Utils itself: the extension pages (Settings, Code Search, the popup) and the tools SN Utils adds inside ServiceNow (slash commands, snippets, record and table panels, the field editor, the Update Set Manager, the related list query editor, Personalize List Columns, the paste pill, Sidekick and dialogs). ServiceNow's own interface is never restyled. The Diff Viewer and the Code Editor keep their editor colors, so code stays readable, and initially open in the light or dark mode of the theme you chose for extension pages. Once you use the Code Editor's light/dark toggle, new scripts remember that choice in the same browser profile. This preference applies only to the Code Editor.
 
 Open **Settings → Themes** in the extension to get started.
 
@@ -5871,20 +5879,46 @@ Pick **Recent activity** in the scope control to list the update sets where chan
 
 When a set lives in another scope, the detail pane offers **Switch scope and make current**. It moves your session into the set's scope and then makes the set current, in that order, because entering a scope loads that scope's last-used update set. Both pickers are read back afterwards; if the session did not land on exactly that scope and set, the dialog says so instead of assuming it worked.
 
+## Create a scoped sibling
+
+A single story can require changes in Global and Employee Center. Use **Create scoped sibling…** to keep both update sets in the same batch. This action is available with Pro or an active trial.
+
+1. Open `/usm` and select the update set you want to work from. Choose a set other than Default.
+2. Open the **…** menu in the detail pane and choose **Create scoped sibling…**.
+3. Check **Application scope** and **Parent update set**. The dialog suggests a different recent scope when one is available. If the selected set already has a parent, the new set shares that parent. Otherwise, the selected set becomes the parent.
+4. Review the copied description and generated name. Leave **Make this my current update set** selected to start capturing changes in the new scope, then click **Create update set**.
+
+For example, choose **Employee Center** and use `{number} - {description} - {scope:abbr}`. The resulting name is `STRY0012345 - Laptop requests - EC`. Changing the scope updates the initials in the preview.
+
+A sibling takes its description from the selected set. If its name contains a recognizable task number, the helper fills `{number}` and `{task}` from that name. An unrelated record open in the background does not supply these values. Without a template, the helper appends the scope abbreviation to the source name.
+
 ## Create with a naming template
 
-Creating a set happens right in the dialog, with no jump to the form view. The create form carries an optional **Naming helper** that builds the name from a template, so every set follows your team's convention:
+Choose **New update set** to create a set from scratch. Choose **Parent update set** to include it in a batch or leave **None** selected. The picker looks for in-progress, non-Default sets across scopes, independently of the manager's **Mine**, search and scope filters.
+
+Expand **Naming helper** to follow your team's naming convention. Try this template.
 
 ```
-{initials} {date:YYYYMMDD} {task} {description} {scope}
+{initials} {date:YYYYMMDD} {task} {description} {scope:abbr}
 ```
 
-- **Built-ins fill themselves in:** `{date:YYYYMMDD}` (any arrangement of YYYY, MM and DD with `.`, `/`, `-` or `_` separators), `{scope}` (the technical name of the scope you are creating in, following the scope picker live) and `{username}` (your login name).
-- **Every other placeholder becomes an input field.** Write `{task}`, `{release}`, `{sprint}` or anything else and a matching field appears below the template. `{number}` and `{description}` pre-fill from the record form you have open, in Classic and in Workspace.
-- **Defaults travel in the template:** `{version:v1}` pre-fills its field with `v1` until you type something else.
-- **Empty values clean up.** A blank placeholder collapses, and only genuinely stranded separators go with it: doubled ones fold to one (`{task} - {release} - {description}` with no release renders `STRY0012345 - Case changes`, not `... - - ...`), and one left hanging at the start or end of the name is dropped. Separators next to your own words always stay.
+For this example the technical name of the Employee Center scope is `sn_ex_sp`.
 
-Placeholders render as chips you can click, type (autocomplete opens after `{`), or drag to reorder. The template and your developer initials are remembered for the next set; task-specific values deliberately start blank so the previous story never leaks into a new name. A live preview shows the finished name, and a counter warns when it passes the length ServiceNow stores. Typing your own name always wins over the template; **Use generated name** brings the template output back.
+| Scope placeholder | Example for Employee Center |
+|---|---|
+| `{scope}` | `sn_ex_sp` (technical name) |
+| `{scope:name}` | `Employee Center` (display name) |
+| `{scope:abbr}` | `EC` (initials) |
+| `{scope:upper}` | `SN_EX_SP` |
+| `{scope:lower}` | `sn_ex_sp` |
+
+For a one-word scope, the abbreviation normally uses its first three letters. For example, Global becomes `GLO`. Short uppercase names such as ITSM stay intact.
+
+- **Automatic values.** `{username}` uses your login name when available. `{date:YYYYMMDD}` accepts YYYY, MM and DD in your preferred order, with optional dots, slashes, dashes or underscores.
+- **Record details.** When you create a set from scratch, `{number}` and `{description}` can use the number and short description from the open Classic or Workspace form.
+- **Custom inputs.** Add `{task}`, `{release}`, `{sprint}` or your own placeholder. A default such as `{version:v1}` fills the field with `v1` until you change it. Empty fields drop unused separators from the name.
+
+Click a placeholder, type `{` for suggestions or drag chips to reorder them. The helper remembers the template and your initials. It clears task-specific inputs between sets. Review the preview and length warning before creating the set. If you type a name yourself, choose **Use generated name** to resume automatic naming.
 
 ## Preview captured updates
 
@@ -5916,7 +5950,8 @@ The destination list only offers in-progress sets **in the same application scop
 | Open the update set record | ✓ | ✓ |
 | See child update sets under a parent | ✓ | ✓ |
 | Create a set in place (no form-view redirect) |  | ✓ |
-| Naming templates with placeholders for new sets |  | ✓ |
+| Naming templates with scope abbreviations |  | ✓ |
+| Choose a parent during creation or create a scoped sibling |  | ✓ |
 | Rename or re-describe a set |  | ✓ |
 | Bulk select across scopes |  | ✓ |
 | Add sets to a parent update set |  | ✓ |
@@ -5928,7 +5963,7 @@ The destination list only offers in-progress sets **in the same application scop
 
 ## Cross-scope actions
 
-When a Pro action needs another application scope, the manager switches for you, does the work, and puts your original scope and update set back afterwards. Nothing reloads the page on its own.
+When a Pro action needs another application scope, the manager switches for you and restores your original scope and update set afterwards. If you choose to make a new set current, you stay in its scope. The page stays open.
 
 ## Make an update set current from its form
 
@@ -5978,22 +6013,28 @@ ServiceNow saves a form layout, form section, list layout, related list, or choi
 
 ### Open It
 
-- **Upgrade Details**: on a skipped form layout, form section, list layout, related list, or choice list, click **[SN Utils] Simplified Layout Diff** in the form header. It compares your current version with the incoming upgrade. When the incoming version is the only one saved on the instance, the button tells you so, as there is nothing to compare it with.
+- **Upgrade Details**: on a skipped form layout, form section, list layout, related list, or choice list, click **[SN Utils] Simplified Layout Diff** in the form header. It compares your current version with the incoming upgrade. For a Store app with only the incoming version saved, see **Current (Live)** below.
 - **Compare to Current and other version Compare pages**: the same button sits beside **Revert to Selected Version**. It compares the versions the page shows, in the same left and right order.
 - **A Version, Customer Update, or layout record**: run `/upgradediff`.
 - **`/diff1` and `/diff2`, and Compare in the Activity Feed**: when both sides are a layout or choice list, the Diff Viewer opens in the simplified view on its own.
+
+### Current (Live)
+
+Some Store app upgrades save only the incoming version. When the live record is readable, SN Utils shows **Current (Live)** on the left and **Incoming Upgrade** on the right. This works for form sections, forms, lists, related lists and choice lists.
+
+**Current (Live)** reflects the instance when you open the comparison. It can include changes made since the upgrade. If the live record cannot be read, SN Utils reports that the comparison is unavailable.
 
 ### Read the Comparison
 
 - The **Status** column marks each item as **Added**, **Removed**, **Moved** (with the position it came from or went to), **Modified** (with the changed attributes), or **Unchanged**. The counts above the table give the totals.
 - **Changes only** hides the unchanged items.
-- **Original version** and **Modified version** let you choose any two saved versions of the record, for example the base system version beside an earlier update set.
+- **Original version** and **Modified version** let you choose from the available versions, for example the base system version beside an earlier update set.
 - **Copy summary** copies the changes as a Markdown table, ready to paste into the comment or work notes of the upgrade record.
 - **Raw XML** switches to the normal text comparison of the two XML values, and **Simplified Layout** switches back.
 
 Choice lists are grouped per language.
 
-The Simplified Layout Diff only reads versions with your own session. It does not revert, merge, or resolve anything: use ServiceNow's own actions on the Upgrade Details or Compare page for that.
+Simplified Layout Diff reads saved versions and live records using your ServiceNow session. To revert, merge or resolve a change, use ServiceNow’s own actions on Upgrade Details or Compare.
 
 ## Changed Fields First Pro
 
@@ -7348,7 +7389,7 @@ This helps you identify recently changed configurations that might be causing un
 ## Related
 
 - [Sidekick Overview](https://snutils.com/docs/guide/sidekick/sidekick) — All Sidekick tools
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 - [Client State Viewer](https://snutils.com/docs/guide/sidekick/client-state) — Next Experience state inspection
 - [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) — User, roles, and session details
 
@@ -7359,94 +7400,65 @@ This helps you identify recently changed configurations that might be causing un
 
 # Log Viewer
 
-> Monitor ServiceNow system logs in real-time from a floating Sidekick window.
+> Trace a ServiceNow transaction by TXId or follow a single flow execution in Sidekick. Search and filter System logs and Flow logs with /sklog.
 
 > **Note**
 >
-> **Pro Feature** — Log Viewer is part of the Sidekick debugging suite and requires an SN Utils Pro subscription.
+> **Pro and trial.** Log Viewer uses your current ServiceNow session. You need read access to the logs you want to view.
 
-The Log Viewer shows system log entries in real-time, right next to your ServiceNow instance. No need to open `syslog_list.do` in another tab — logs stream live into the Sidekick window as they happen.
+Use `/sklog` or choose **Log Viewer** on [Sidekick Home](https://snutils.com/docs/guide/sidekick/sidekick). The floating window checks for new entries every three seconds, with the newest entries at the top. You can keep it open while you reproduce an issue.
 
-## Opening the Log Viewer
+## Trace a transaction
 
-Use the slash command `/sklog` or open Sidekick and select the **Log Viewer** tab.
+Suppose a catalog request fails. Search for `error` in **System logs** and press **Enter**. You might see errors from several requests, even in the same second.
 
-## How It Works
+1. Find the failed request and click its TXId, for example `tx:a1b2c3d4e5f6`. The viewer keeps only entries from that transaction that match your other filters.
+2. Clear the search text and press **Enter** to include earlier steps that did not mention the error. Widen **Range** if the request started earlier.
+3. Click the highlighted TXId again to remove the transaction filter.
 
-Once open, the Log Viewer polls your instance for new log entries and displays them in a scrollable, filterable list. Each entry shows:
+You can also paste a 12-character TXId or a 32-character transaction `sys_id` into **TXId**. The viewer uses the first 12 hexadecimal characters to match System logs. Entries without a TXId have no transaction button.
 
-- **Timestamp** — When the log was created
-- **Source** — The script or component that generated the log
-- **Level** — Info, warning, error, or debug
-- **Message** — The log content
+## Follow one flow execution
 
-New entries appear at the top (newest first) and the list auto-scrolls to show the latest entry unless you've scrolled up to review older logs.
+Select **Flow logs** under **Source**. Search by message, flow name or action, then click **Trace** beside a flow name. This isolates one execution, even if several runs share the same name. The linked name opens the flow context in ServiceNow.
 
-## Filtering Logs
+In this example, the manager was missing. Read from the bottom up to see how the flow found a fallback approver and continued.
 
-The Log Viewer includes filters to help you focus on relevant entries:
+Tracing a flow automatically selects **All** so you can see older steps. Click **Filtered** to remove the context filter and restore your previous range. Clearing the context ID and pressing **Enter** or switching to **System logs** also restores that range. If you choose a range yourself while tracing, that choice is remembered.
 
-### By Time Range
+## Start from a ServiceNow record
 
-A *Range* row above the level chips lets you scope how far back the viewer fetches:
+On a saved flow context, flow log or transaction form, click **[SN Utils] Trace in Sidekick** or run `/sklog`. A flow log uses its **Context** reference. A transaction uses its TXId. If the context is unavailable, you can enter the ID yourself.
 
-- **5m** *(default)* — last five minutes. Keeps the initial load and live searches snappy on busy instances with thousands of log rows per minute.
-- **1h** — last hour.
-- **Today** — since the start of today (instance time).
-- **All** — full log history. Useful for tracking down something older, but slower on busy instances.
+When Sidekick shows **Page changed**, click **refresh** in the banner to pick up the new record. The viewer updates in the same window.
 
-The active range applies to the initial load, the *Refresh* button, the *Open in Platform* link, and any search you run with the filter box. Live polling for new entries is unaffected — new logs always stream in regardless of range. Your choice persists across opens; if a search comes back empty, the empty state offers a one-click *Search all logs* link to widen the range without re-typing the filter.
+## Slash command examples
 
-### By Level
+| Command | What it opens |
+|---|---|
+| `/sklog` | Use the current record when recognized. |
+| `/sklog system error` | Search System logs for `error`, even from a flow form. |
+| `/sklog a1b2c3d4e5f6` | Follow a transaction by its 12-character TXId. |
+| `/sklog tx a1b2c3d4e5f6 approval` | Search that transaction for `approval`. The `tx` prefix also accepts a full transaction `sys_id`. |
+| `/sklog flow approval` | Search Flow logs for `approval` across executions. |
+| `/sklog flow c0d486360b7a41008f2d109fd63a7ea9` | Follow one flow context. |
+| `/sklog ctx c0d486360b7a41008f2d109fd63a7ea9 approval` | Search within that flow execution. |
 
-A row of toggle pills under the toolbar — *fatal · error · warning · info · debug · trace* — lets you scope the view to one or more levels at any time. Inactive levels are dimmed; active levels are full colour:
+A 32-character ID on its own normally searches log text. On a flow page or while viewing Flow logs, it selects a flow context. On a transaction form it can identify a transaction. Use `tx` or `ctx` to make your intent explicit.
 
-- **Click a level** to show only that level. Click another to add it as well (e.g. fatal + error).
-- **Click an active level again** to remove it from the filter.
-- **Click *Clear*** to go back to all levels.
-- **The level pill on each row is also a shortcut** — clicking the `error` pill on any log entry adds error to the filter, just like clicking it in the toggle row above.
+## Refine the results
 
-The level filter is applied server-side (`levelIN…`), so refreshes, the 3-second polling loop and the *Open in Platform* button all carry it through — useful for filtering to a rare level like `fatal` that wouldn't be in the in-memory buffer of recent entries.
-
-### By Message or Source
-
-Use the search field to filter log entries containing specific text in either the message or the source. Useful for finding logs related to a particular record, script, or error message. The match is highlighted in the result list.
-
-You can also click any sys_id in a log message to search for that record. When a log entry contains both a table name and a sys_id, it becomes a direct link to that record.
-
-## Use Cases
-
-### Debugging a Business Rule
-
-1. Open Log Viewer with `/sklog`
-2. Trigger the business rule by saving a record
-3. Watch the log entries appear in real-time
-4. Filter by source to isolate your business rule's output
-
-### Monitoring Script Includes
-
-1. Add `gs.info()` or `gs.debug()` statements to your script
-2. Open Log Viewer
-3. Execute the code path
-4. See the output immediately without switching tabs
-
-### Tracking Down Errors
-
-1. Open Log Viewer with `/sklog`
-2. Click `error` (and optionally `fatal`) in the level toggle row under the toolbar
-3. Reproduce the issue in your instance — only matching entries stream in
-4. Click *Clear* in the toggle row to go back to all levels when done
-
-## Tips
-
-- **Pause auto-scroll** — Scroll up in the log list to pause auto-scroll. Click the "Jump to latest" button to resume.
-- **Copy entries** — Click on a log entry to copy its details to your clipboard.
-- **Clear the view** — Use the clear button to reset the log view without affecting actual system logs.
+- **Range** starts at **5m**. Choose **1h**, **Today** or **All** to look further back. **Today** starts at midnight in instance time. If the selected range returns no results, click **Search all logs** to widen it without retyping the filter. **All** can be slower on busy instances.
+- Under **Levels**, choose one or more severities. Click a level on a row to toggle it, or use **Clear** beside the levels to show all severities. Flow logs offer error, warning, info and debug. System logs also offer fatal and trace.
+- **Search** matches messages and sources in System logs, or messages, flow names and actions in Flow logs. Press **Enter** or use **Refresh** to apply your changes.
+- **Open in Platform** opens the corresponding ServiceNow list with the same filters. Click a linked record ID in a message to open that record when the table is known, or search for the ID otherwise.
+- **Pause** stops polling while you inspect results. Selecting text also pauses updates while you copy it.
+- **Clear logs** clears the viewer and its search filters. It leaves the records in ServiceNow untouched.
 
 ## Related
 
-- [Sidekick Overview](https://snutils.com/docs/guide/sidekick/sidekick) — All five debugging tools
-- [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) — Check your current session context
+- [Sidekick overview](https://snutils.com/docs/guide/sidekick/sidekick)
+- [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector)
 
 
 ---
@@ -7529,7 +7541,7 @@ Counts are fetched using GraphQL `_rowCount` queries in batches of 40 for perfor
 
 - [Sidekick Overview](https://snutils.com/docs/guide/sidekick/sidekick) — All Sidekick tools
 - [Form Analyzer](https://snutils.com/docs/guide/sidekick/form-analyzer) — Analyze UI policies, client scripts, and business rules
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 
 
 ---
@@ -7760,7 +7772,7 @@ Sidekick AI is a starting point. Planned improvements include:
 
 - [Sidekick Overview](https://snutils.com/docs/guide/sidekick/sidekick) — All Sidekick tools
 - [Form Analyzer](https://snutils.com/docs/guide/sidekick/form-analyzer) — Analyze form entities and monitor field changes
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 - [AI Agent Support](https://snutils.com/docs/guide/scriptsync/ai-agent-support) — Use AI coding assistants with sn-scriptsync
 - [AI Integration & Data Handling](https://snutils.com/docs/features/ai-data-handling) — Integration design and sample payloads for security reviews
 
@@ -7777,7 +7789,7 @@ Sidekick AI is a starting point. Planned improvements include:
 >
 > **Pro Feature** — Sidekick requires an SN Utils Pro subscription. [Compare plans →](https://snutils.com/docs/getting-started/community-vs-pro)
 
-Sidekick is a floating debugging suite that opens in a separate window next to your ServiceNow instance. It gives you instant access to system logs, client state, session details, URL parameters, and UI Builder page state — without leaving your current page.
+Sidekick is a floating debugging suite that opens in a separate window next to your ServiceNow instance. Inspect System logs, Flow logs, client state, session details, URL parameters and UI Builder page state without leaving your current page.
 
 ## How It Works
 
@@ -7825,7 +7837,7 @@ Sidekick includes specialized debugging tools and an AI assistant, each focused 
 
 ### [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer)
 
-Monitor system logs in real-time without opening a separate browser tab. Filter by source, level, and message content.
+Click a TXId in System logs or choose **Trace** beside a flow name to follow one execution. Run `/sklog` from a transaction, flow context or flow log form to open the matching entries.
 
 ### [Client State Viewer](https://snutils.com/docs/guide/sidekick/client-state)
 
@@ -7859,7 +7871,7 @@ An AI assistant that understands your current page context. Ask questions about 
 
 ## Related
 
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 - [Client State Viewer](https://snutils.com/docs/guide/sidekick/client-state) — Next Experience state inspection
 - [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) — User, roles, and session details
 - [URL Doctor](https://snutils.com/docs/guide/sidekick/url-doctor) — URL parameter management
@@ -8104,7 +8116,7 @@ Many options can be configured in `/manage` under **Settings**, including activa
 |---|---|
 | `/sa` | Switch Application scope. Without an argument, shows the 10 most recently used application scopes for quick switching. With an argument, searches scope names and IDs. Type a number to select. Press SHIFT first if number keys are inactive. |
 | `/su name` | Switch Update Set. Lists in-progress update sets in the current application scope. With an argument, filters by name. Selecting one makes it the active update set. |
-| `/usm` | Open the Update Set Manager dialog: browse, switch, create, complete and re-parent update sets across scopes without leaving the page. Browsing and switching are Free; create, rename, bulk select, parent, complete, preview, moving captured updates, and Recent activity require Pro or a trial. |
+| `/usm` | Browse and switch update sets for free in [Update Set Manager](https://snutils.com/docs/guide/lists-forms-ui/update-set-manager). With Pro or a trial, create scoped siblings, choose parents, rename or complete sets, preview and move updates, or review recent activity. |
 | `/activity` Pro | Also available during a trial. Open the Activity Feed: see changes to development artifacts, their authors, and comparisons with previous versions. Add `today`, `week`, `7d`, `30d`, `me`, or `all` to refine the feed. |
 | `/activity window` Pro | Also available during a trial. Open the Live Activity Feed in its own window to follow changes while working in other tabs. |
 | `/last` | List recently run slash commands. Add a filter, for example `/last imp`, to find and rerun a previous command. |
@@ -8160,7 +8172,10 @@ Many options can be configured in `/manage` under **Settings**, including activa
 | Command | Description |
 |---|---|
 | `/sidekick` or `/sk` | Open Sidekick with the last-used tool: a Picture-in-Picture panel that floats over ServiceNow, giving quick access to all Sidekick tools: Log Viewer, Form Analyzer, Client State, Session Inspector, URL Doctor, and AI. |
-| `/sklog filter` | Open Sidekick Log Viewer: a real-time streaming syslog viewer in a PiP panel. Optionally pass a filter term to auto-filter log entries. Shows system logs as they happen without refreshing. |
+| `/sklog` | Open [Sidekick Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) with the current transaction or flow context when available. Add search text to filter the results. |
+| `/sklog system error` | Search System logs for `error`, even on a flow form. |
+| `/sklog tx <id>` | Trace a 12-character TXId or full transaction ID. For a TXId, `/sklog a1b2c3d4e5f6` also works. |
+| `/sklog flow <context_id>` | Trace a flow execution by its 32-character context ID. Use `/sklog flow approval` to search Flow logs by text. |
 | `/skform` | Open Sidekick Form Analyzer: shows all UI Policies, Client Scripts, Business Rules, and ACLs that apply to the current form. Helps understand what automation and security rules are active on a record. |
 | `/skrl` | Open Sidekick Form Analyzer with the Related Lists tab. Shows all related lists configured on the current form and their record counts. |
 | `/skclientstate` | Open Sidekick Client State viewer: shows the live Next Experience (Polaris) client-side state in real-time. Useful for debugging UI Builder pages and workspace components. |
@@ -8830,7 +8845,7 @@ Open the [Sidekick](https://snutils.com/docs/guide/sidekick/sidekick) debugging 
 | Command | Tool |
 |---|---|
 | `/sk` | Open Sidekick (last used tool) |
-| `/sklog` | Log Viewer — real-time system log monitoring |
+| `/sklog` | [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for System logs, TXIds and flow executions |
 | `/skclientstate` | Client State Viewer — Next Experience state inspection |
 | `/sksession` | Session Inspector — user, roles, groups, update set |
 | `/skurl` | URL Doctor — view and edit URL parameters |

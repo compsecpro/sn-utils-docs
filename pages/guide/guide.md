@@ -3,7 +3,7 @@ title: "Extension Guide"
 description: "A comprehensive guide to every feature in the SN Utils browser extension — from navigation enhancements to advanced debugging tools."
 source: "https://snutils.com/docs/guide/guide"
 section: "guide"
-last_updated: "November 17, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Extension Guide
@@ -68,7 +68,7 @@ Store, organize, and quickly insert reusable code snippets in any script field.
 A floating suite for inspecting logs, forms, client state, related records, and session details.
 
 - [Overview](https://snutils.com/docs/guide/sidekick/sidekick) — How Sidekick works and browser requirements
-- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) — Real-time system log monitoring
+- [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for system and flow logs
 - [Client State Viewer](https://snutils.com/docs/guide/sidekick/client-state) — Next Experience state inspection and UI Builder page state editing
 - [Session Inspector](https://snutils.com/docs/guide/sidekick/session-inspector) — User, roles, groups, and update set
 - [URL Doctor](https://snutils.com/docs/guide/sidekick/url-doctor) — View and edit URL parameters

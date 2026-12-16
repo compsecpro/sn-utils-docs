@@ -3,7 +3,7 @@ title: "Technical Names"
 description: "Inline field technical names with a per-field-type popover that surfaces dictionary actions, copy helpers, type-aware previews, and Pro-only intelligence on ServiceNow lists and forms."
 source: "https://snutils.com/docs/guide/lists-forms-ui/technical-names"
 section: "guide"
-last_updated: "November 23, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Technical Names
@@ -124,7 +124,7 @@ You can turn the default pill off under **Manage → Settings → Developer Tool
 The table menu exposes these table-level actions:
 
 - **Copy table name** — copies `<table>`.
-- **Copy record** *(form pills)*: choose **Display value** to copy the record's display value as plain text, including when its display field is absent from the form. This action is available on Free. On saved records, Pro, Trial and Enterprise add **Link to form** for the record form alone and **Link with navigation** for the form with ServiceNow's header and navigation menus. Links use `number - short description` when available and paste as named hyperlinks in rich-text destinations.
+- **Copy record link** *(form pills)*: On a saved record, Pro, Trial and Enterprise users can click once to copy a named hyperlink. The first click copies a direct link to the form. Use the arrow to choose **Link with navigation** to include the ServiceNow header and menus, or **Link to form** to switch back. The browser remembers the last successfully copied link format per instance. Links use `number - short description` when available. Choose **Display value** for plain text without changing your link preference. On Free and on unsaved forms, **Copy display value** is the main action.
 - **Copy list link** *(Pro / Trial / Enterprise)*: copies a named clickable hyperlink that preserves the active encoded query. Plain-text destinations receive the label and URL. Run `/link` to copy the current form or list link without opening the menu.
 - **Show this record in list** *(form pills, saved records)* / **Open .list** *(everywhere else)* — on a form with a saved record the action opens `<table>_list.do?sysparm_query=sys_id=<sys_id>` so you land on a single-row list filtered to the record you're looking at, matching the same-named pill on the *Who edited this* panel. On new/unsaved records and related-list pills the action falls back to the unfiltered `<table>_list.do`.
 - **Open collection record** — opens the dictionary "collection" row (`sys_dictionary` where `name=<table>` and `element` is empty), the row that represents the table itself rather than any of its fields.

@@ -3,7 +3,7 @@ title: "Slash Commands - Getting Started"
 description: "Learn how to open and use SN Utils slash commands for fast ServiceNow navigation and table searches."
 source: "https://snutils.com/docs/guide/slash-commands/getting-started"
 section: "guide"
-last_updated: "October 16, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Slash Commands - Getting Started
@@ -45,7 +45,7 @@ Open the [Sidekick](https://snutils.com/docs/guide/sidekick/sidekick) debugging 
 | Command | Tool |
 |---|---|
 | `/sk` | Open Sidekick (last used tool) |
-| `/sklog` | Log Viewer — real-time system log monitoring |
+| `/sklog` | [Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) for System logs, TXIds and flow executions |
 | `/skclientstate` | Client State Viewer — Next Experience state inspection |
 | `/sksession` | Session Inspector — user, roles, groups, update set |
 | `/skurl` | URL Doctor — view and edit URL parameters |

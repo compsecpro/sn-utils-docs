@@ -3,7 +3,7 @@ title: "Cheat Sheet"
 description: "SN Utils slash commands, keyboard shortcuts, dynamic time switches, and Free and Pro feature reference."
 source: "https://snutils.com/docs/guide/slash-commands/cheatsheet"
 section: "guide"
-last_updated: "December 10, 2026"
+last_updated: "December 15, 2026"
 ---
 
 # Cheat Sheet
@@ -144,7 +144,7 @@ Many options can be configured in `/manage` under **Settings**, including activa
 |---|---|
 | `/sa` | Switch Application scope. Without an argument, shows the 10 most recently used application scopes for quick switching. With an argument, searches scope names and IDs. Type a number to select. Press SHIFT first if number keys are inactive. |
 | `/su name` | Switch Update Set. Lists in-progress update sets in the current application scope. With an argument, filters by name. Selecting one makes it the active update set. |
-| `/usm` | Open the Update Set Manager dialog: browse, switch, create, complete and re-parent update sets across scopes without leaving the page. Browsing and switching are Free; create, rename, bulk select, parent, complete, preview, moving captured updates, and Recent activity require Pro or a trial. |
+| `/usm` | Browse and switch update sets for free in [Update Set Manager](https://snutils.com/docs/guide/lists-forms-ui/update-set-manager). With Pro or a trial, create scoped siblings, choose parents, rename or complete sets, preview and move updates, or review recent activity. |
 | `/activity` Pro | Also available during a trial. Open the Activity Feed: see changes to development artifacts, their authors, and comparisons with previous versions. Add `today`, `week`, `7d`, `30d`, `me`, or `all` to refine the feed. |
 | `/activity window` Pro | Also available during a trial. Open the Live Activity Feed in its own window to follow changes while working in other tabs. |
 | `/last` | List recently run slash commands. Add a filter, for example `/last imp`, to find and rerun a previous command. |
@@ -200,7 +200,10 @@ Many options can be configured in `/manage` under **Settings**, including activa
 | Command | Description |
 |---|---|
 | `/sidekick` or `/sk` | Open Sidekick with the last-used tool: a Picture-in-Picture panel that floats over ServiceNow, giving quick access to all Sidekick tools: Log Viewer, Form Analyzer, Client State, Session Inspector, URL Doctor, and AI. |
-| `/sklog filter` | Open Sidekick Log Viewer: a real-time streaming syslog viewer in a PiP panel. Optionally pass a filter term to auto-filter log entries. Shows system logs as they happen without refreshing. |
+| `/sklog` | Open [Sidekick Log Viewer](https://snutils.com/docs/guide/sidekick/log-viewer) with the current transaction or flow context when available. Add search text to filter the results. |
+| `/sklog system error` | Search System logs for `error`, even on a flow form. |
+| `/sklog tx <id>` | Trace a 12-character TXId or full transaction ID. For a TXId, `/sklog a1b2c3d4e5f6` also works. |
+| `/sklog flow <context_id>` | Trace a flow execution by its 32-character context ID. Use `/sklog flow approval` to search Flow logs by text. |
 | `/skform` | Open Sidekick Form Analyzer: shows all UI Policies, Client Scripts, Business Rules, and ACLs that apply to the current form. Helps understand what automation and security rules are active on a record. |
 | `/skrl` | Open Sidekick Form Analyzer with the Related Lists tab. Shows all related lists configured on the current form and their record counts. |
 | `/skclientstate` | Open Sidekick Client State viewer: shows the live Next Experience (Polaris) client-side state in real-time. Useful for debugging UI Builder pages and workspace components. |
