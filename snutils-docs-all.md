@@ -3646,6 +3646,7 @@ See [Quick Ring & Middle-click](https://snutils.com/docs/guide/lists-forms-ui/qu
 | Custom Open Shortcut | Record an additional shortcut to open the slash popup. Include a modifier such as Ctrl, Alt, Shift, or Cmd. Clear it to remove the custom binding. |
 | Repeat Last Command | Record a shortcut to run the last slash command again. Clear it to remove the binding. |
 | Navigator Search | Include application navigator results in slash commands. Turn off to omit that integration. |
+| Opening View | **Both** (default) shows up to five recent commands above regular suggestions. **Commands** opens the command list and keeps your history available through `/last`. **Recent** shows up to eight recent commands. With empty or disabled history, all three views show the command list. |
 | History Size | Remember 20, 50, 100, or 200 recent commands, or choose Disabled. The default is 50. |
 
 To stop a custom open or repeat shortcut as well, clear its binding.
@@ -6750,18 +6751,34 @@ Leave out the folder when the workspace holds one NOW SDK project. Without `--in
 
 They behave like the editor commands, with flags instead of dialogs:
 
-- **`snu sdk deploy`** stops with `E_INSTANCE_CHANGED` and lists the records when the app changed on the instance since the last deploy or pull. Pull first, or add `--force` to overwrite them. When the check itself cannot run, it stops with `E_CONFIRM_REQUIRED`; retry, or add `--force` to deploy without the check. You still confirm every install in the ScriptSync helper tab; agents cannot skip that.
+- **`snu sdk deploy`** stops with `E_INSTANCE_CHANGED` and lists the records when the app changed on the instance since the last deploy or pull. Pull first, or add `--force` to overwrite them. When the check itself cannot run, it stops with `E_CONFIRM_REQUIRED`; retry, or add `--force` to deploy without the check. You approve installs in the ScriptSync helper tab, either one by one or as repeat updates. Agents cannot approve for you.
 - **`snu sdk pull`** applies the changes when your project is in git and the affected files have no uncommitted edits, so you review with `git diff` and undo with `git checkout`. Otherwise it stops with `E_CONFIRM_REQUIRED` and lists the files; commit first, or add `--force`.
 
 A deploy or pull started by an agent is blocked while agents are paused in the helper tab. A deploy also needs the Create Artifacts permission for the instance.
 
 ## The Confirmation
 
-Every deploy shows a dialog in the ScriptSync helper tab with the target instance, whether it installs a new app or updates the installed version, and the app's scope, version, package size and number of flows to activate. Nothing is installed until you click **Install**.
+Unless you allowed repeat updates, every deploy shows a dialog in the ScriptSync helper tab with the target instance, whether it installs a new app or updates the installed version, and the app's scope, version, package size and number of flows to activate. Nothing is installed until you click **Install**.
 
 Before that dialog, SN Utils checks the instance: a deploy over an app installed from the Store, or into a scope another app already uses, is refused with an explanation.
 
 If the instance is tagged as **production** in SN Utils, you type the instance name before Install is enabled.
+
+### Allow Repeat Updates
+
+While you iterate on an app, tick **Allow repeat updates for 60 minutes** in the dialog. Further updates of that app then install without asking and without bringing the helper tab to the front. A bar in the helper tab shows the app, the instance and the time left, with a **Stop auto-approval** button.
+
+The option appears when you update an app that is already installed, and never on an instance tagged as production or test. If SN Utils does not know that the instance is for development, you type its name once to confirm.
+
+The approval covers one app version from one project folder, on one instance, started from the same place (VS Code or an AI agent). You are still asked when:
+
+- the version changes, on either side
+- you force an overwrite, or the check for instance changes did not run
+- the app is not installed yet
+
+It ends after 60 minutes, when a deploy fails or its result is unclear, when the helper tab reloads or disconnects, when another user logs in, and when you change the instance's permissions. Pausing agents ends it for agent deploys. Repeating a deploy does not extend it.
+
+This needs the latest SN Utils together with the latest ScriptSync or `@snutils/snu`. Older versions keep asking every time.
 
 Only one deploy runs at a time. A second deploy that arrives while one is waiting or installing is refused until the first has finished.
 
@@ -8944,6 +8961,13 @@ Nothing is picked automatically, so **Enter** still searches for what you typed.
 Suggestions only appear when no command in the list matches what you typed, and never for switches, encoded queries or sys_ids.
 
 ## Command History
+
+The palette opens with `/` ready for a new command. Press **Down Arrow** to select an entry under **Recent** or in `/last`. For example, select `/u john` and choose what to do next.
+
+- Press **Tab** to insert `/u` followed by a space. Type `jane` and press **Enter** to search for Jane.
+- Press **Enter** or click the entry to repeat the search for John.
+
+The default **Both** view shows recent commands above regular suggestions. To see just one list, choose **Commands** or **Recent** under **Manage → Settings → Slash Commands → Opening View**. With no history, every view shows the command list. Choose **Browse all commands** to explore the full list.
 
 Use the **Up Arrow** key to scroll through your recently used commands. Under **Manage → Settings → Slash Commands → History Size**, choose 20, 50, 100, or 200 entries, or Disabled. The default is 50. See the [Settings Reference](https://snutils.com/docs/guide/getting-started/settings-reference#settings-slash-commands) for activation modes and custom open and repeat shortcuts.
 

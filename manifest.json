@@ -287,9 +287,9 @@
       "title": "Settings Reference",
       "description": "Find SN Utils settings by their current label, understand what they change, and turn off individual features when they overlap with another tool.",
       "section": "guide",
-      "last_updated": "November 17, 2026",
+      "last_updated": "December 23, 2026",
       "file": "pages/guide/getting-started/settings-reference.md",
-      "chars": 12448
+      "chars": 12749
     },
     {
       "url": "https://snutils.com/docs/guide/getting-started/sn-utils-does-not-run",
@@ -539,9 +539,9 @@
       "title": "Deploy NOW SDK Apps",
       "description": "Build, install and pull ServiceNow SDK (Fluent) apps from VS Code or an AI agent with your browser session: no separate SDK login or OAuth setup for build, deploy and pull.",
       "section": "guide",
-      "last_updated": "November 17, 2026",
+      "last_updated": "December 23, 2026",
       "file": "pages/guide/scriptsync/now-sdk-deploy.md",
-      "chars": 10664
+      "chars": 11989
     },
     {
       "url": "https://snutils.com/docs/guide/scriptsync/now-sdk-instance-changes",
@@ -701,9 +701,9 @@
       "title": "Slash Commands - Getting Started",
       "description": "Learn how to open and use SN Utils slash commands for fast ServiceNow navigation and table searches.",
       "section": "guide",
-      "last_updated": "December 15, 2026",
+      "last_updated": "December 23, 2026",
       "file": "pages/guide/slash-commands/getting-started.md",
-      "chars": 6232
+      "chars": 6890
     },
     {
       "url": "https://snutils.com/docs/guide/slash-commands/json-editing",

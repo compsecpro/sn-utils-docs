@@ -3,7 +3,7 @@ title: "Deploy NOW SDK Apps"
 description: "Build, install and pull ServiceNow SDK (Fluent) apps from VS Code or an AI agent with your browser session: no separate SDK login or OAuth setup for build, deploy and pull."
 source: "https://snutils.com/docs/guide/scriptsync/now-sdk-deploy"
 section: "guide"
-last_updated: "November 17, 2026"
+last_updated: "December 23, 2026"
 ---
 
 # Deploy NOW SDK Apps
@@ -76,18 +76,34 @@ Leave out the folder when the workspace holds one NOW SDK project. Without `--in
 
 They behave like the editor commands, with flags instead of dialogs:
 
-- **`snu sdk deploy`** stops with `E_INSTANCE_CHANGED` and lists the records when the app changed on the instance since the last deploy or pull. Pull first, or add `--force` to overwrite them. When the check itself cannot run, it stops with `E_CONFIRM_REQUIRED`; retry, or add `--force` to deploy without the check. You still confirm every install in the ScriptSync helper tab; agents cannot skip that.
+- **`snu sdk deploy`** stops with `E_INSTANCE_CHANGED` and lists the records when the app changed on the instance since the last deploy or pull. Pull first, or add `--force` to overwrite them. When the check itself cannot run, it stops with `E_CONFIRM_REQUIRED`; retry, or add `--force` to deploy without the check. You approve installs in the ScriptSync helper tab, either one by one or as repeat updates. Agents cannot approve for you.
 - **`snu sdk pull`** applies the changes when your project is in git and the affected files have no uncommitted edits, so you review with `git diff` and undo with `git checkout`. Otherwise it stops with `E_CONFIRM_REQUIRED` and lists the files; commit first, or add `--force`.
 
 A deploy or pull started by an agent is blocked while agents are paused in the helper tab. A deploy also needs the Create Artifacts permission for the instance.
 
 ## The Confirmation
 
-Every deploy shows a dialog in the ScriptSync helper tab with the target instance, whether it installs a new app or updates the installed version, and the app's scope, version, package size and number of flows to activate. Nothing is installed until you click **Install**.
+Unless you allowed repeat updates, every deploy shows a dialog in the ScriptSync helper tab with the target instance, whether it installs a new app or updates the installed version, and the app's scope, version, package size and number of flows to activate. Nothing is installed until you click **Install**.
 
 Before that dialog, SN Utils checks the instance: a deploy over an app installed from the Store, or into a scope another app already uses, is refused with an explanation.
 
 If the instance is tagged as **production** in SN Utils, you type the instance name before Install is enabled.
+
+### Allow Repeat Updates
+
+While you iterate on an app, tick **Allow repeat updates for 60 minutes** in the dialog. Further updates of that app then install without asking and without bringing the helper tab to the front. A bar in the helper tab shows the app, the instance and the time left, with a **Stop auto-approval** button.
+
+The option appears when you update an app that is already installed, and never on an instance tagged as production or test. If SN Utils does not know that the instance is for development, you type its name once to confirm.
+
+The approval covers one app version from one project folder, on one instance, started from the same place (VS Code or an AI agent). You are still asked when:
+
+- the version changes, on either side
+- you force an overwrite, or the check for instance changes did not run
+- the app is not installed yet
+
+It ends after 60 minutes, when a deploy fails or its result is unclear, when the helper tab reloads or disconnects, when another user logs in, and when you change the instance's permissions. Pausing agents ends it for agent deploys. Repeating a deploy does not extend it.
+
+This needs the latest SN Utils together with the latest ScriptSync or `@snutils/snu`. Older versions keep asking every time.
 
 Only one deploy runs at a time. A second deploy that arrives while one is waiting or installing is refused until the first has finished.
 

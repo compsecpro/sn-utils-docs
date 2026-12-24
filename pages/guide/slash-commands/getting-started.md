@@ -3,7 +3,7 @@ title: "Slash Commands - Getting Started"
 description: "Learn how to open and use SN Utils slash commands for fast ServiceNow navigation and table searches."
 source: "https://snutils.com/docs/guide/slash-commands/getting-started"
 section: "guide"
-last_updated: "December 15, 2026"
+last_updated: "December 23, 2026"
 ---
 
 # Slash Commands - Getting Started
@@ -144,5 +144,12 @@ Nothing is picked automatically, so **Enter** still searches for what you typed.
 Suggestions only appear when no command in the list matches what you typed, and never for switches, encoded queries or sys_ids.
 
 ## Command History
+
+The palette opens with `/` ready for a new command. Press **Down Arrow** to select an entry under **Recent** or in `/last`. For example, select `/u john` and choose what to do next.
+
+- Press **Tab** to insert `/u` followed by a space. Type `jane` and press **Enter** to search for Jane.
+- Press **Enter** or click the entry to repeat the search for John.
+
+The default **Both** view shows recent commands above regular suggestions. To see just one list, choose **Commands** or **Recent** under **Manage → Settings → Slash Commands → Opening View**. With no history, every view shows the command list. Choose **Browse all commands** to explore the full list.
 
 Use the **Up Arrow** key to scroll through your recently used commands. Under **Manage → Settings → Slash Commands → History Size**, choose 20, 50, 100, or 200 entries, or Disabled. The default is 50. See the [Settings Reference](https://snutils.com/docs/guide/getting-started/settings-reference#settings-slash-commands) for activation modes and custom open and repeat shortcuts.

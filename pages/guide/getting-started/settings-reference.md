@@ -3,7 +3,7 @@ title: "Settings Reference"
 description: "Find SN Utils settings by their current label, understand what they change, and turn off individual features when they overlap with another tool."
 source: "https://snutils.com/docs/guide/getting-started/settings-reference"
 section: "guide"
-last_updated: "November 17, 2026"
+last_updated: "December 23, 2026"
 ---
 
 # Settings Reference
@@ -67,6 +67,7 @@ See [Quick Ring & Middle-click](https://snutils.com/docs/guide/lists-forms-ui/qu
 | Custom Open Shortcut | Record an additional shortcut to open the slash popup. Include a modifier such as Ctrl, Alt, Shift, or Cmd. Clear it to remove the custom binding. |
 | Repeat Last Command | Record a shortcut to run the last slash command again. Clear it to remove the binding. |
 | Navigator Search | Include application navigator results in slash commands. Turn off to omit that integration. |
+| Opening View | **Both** (default) shows up to five recent commands above regular suggestions. **Commands** opens the command list and keeps your history available through `/last`. **Recent** shows up to eight recent commands. With empty or disabled history, all three views show the command list. |
 | History Size | Remember 20, 50, 100, or 200 recent commands, or choose Disabled. The default is 50. |
 
 To stop a custom open or repeat shortcut as well, clear its binding.
