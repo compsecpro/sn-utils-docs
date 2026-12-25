@@ -6768,13 +6768,13 @@ If the instance is tagged as **production** in SN Utils, you type the instance n
 
 While you iterate on an app, tick **Allow repeat updates for 60 minutes** in the dialog. Further updates of that app then install without asking and without bringing the helper tab to the front. A bar in the helper tab shows the app, the instance and the time left, with a **Stop auto-approval** button.
 
-The option appears when you update an app that is already installed, and never on an instance tagged as production or test. If SN Utils does not know that the instance is for development, you type its name once to confirm.
+The option is always in the dialog. When it cannot be used, it is greyed out with the reason, for example on an instance tagged as **production**.
 
 The approval covers one app version from one project folder, on one instance, started from the same place (VS Code or an AI agent). You are still asked when:
 
 - the version changes, on either side
 - you force an overwrite, or the check for instance changes did not run
-- the app is not installed yet
+- the app is no longer installed on the instance
 
 It ends after 60 minutes, when a deploy fails or its result is unclear, when the helper tab reloads or disconnects, when another user logs in, and when you change the instance's permissions. Pausing agents ends it for agent deploys. Repeating a deploy does not extend it.
 
